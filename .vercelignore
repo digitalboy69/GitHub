@@ -1,0 +1,12 @@
+# AI tooling and kit: not part of the public site
+brain
+docs
+.claude
+.githooks
+.github
+AI_GUIDE.md
+STRUCTURE.md
+CLAUDE.md
+AGENTS.md
+symbols.idx
+*.zip
