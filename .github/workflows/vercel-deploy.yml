@@ -3,6 +3,8 @@ name: Vercel Deploy
 on:
   push:
     branches: [main]
+    paths-ignore: ['patches/**']
+  workflow_dispatch:
   pull_request:
     branches: [main]
 
@@ -19,7 +21,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     # Fork PRs don't get secrets, so only deploy pushes and same-repo PRs
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
       pull-requests: write
@@ -36,7 +38,7 @@ jobs:
 
       - name: Set deploy target
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
+          if [ "${{ github.event_name }}" != "pull_request" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
             echo "TARGET=production" >> "$GITHUB_ENV"
             echo "PROD_FLAG=--prod" >> "$GITHUB_ENV"
           else
