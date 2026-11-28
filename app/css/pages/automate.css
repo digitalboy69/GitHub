@@ -17,3 +17,5 @@
 .al-row.al-api{--c:var(--s)}.al-row.al-ok{--c:var(--ok)}.al-row.al-warn{--c:var(--warn)}.al-row.al-err{--c:var(--bad)}
 @keyframes al-in{from{opacity:0;transform:translateY(6px)}}
 details.card{margin-top:14px}
+@media(max-width:640px){.al-bar{display:grid;grid-template-columns:repeat(3,1fr)}.al-bar>*{width:100%;padding:0 6px}#al-filters{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:860px){aside:not(.open){box-shadow:none}}

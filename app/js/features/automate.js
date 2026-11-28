@@ -1,3 +1,4 @@
+document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'app/css/pages/automate.css?v=2'}));
 /* ---------- Automate: script runner with structured log ---------- */
 let stopF=false,alBusy=false,alF='all',AL=[],alT0=0,alPrev=null,alNow=['idle','Ready'];
 const alIcon={log:'›',api:'⇄',ok:'✔',warn:'⚠',err:'✖'};
