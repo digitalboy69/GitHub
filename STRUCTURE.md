@@ -57,3 +57,4 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/pages/automate.css` — Automate editor and log styles
 - `app/css/pages/actions.css` — Actions tab styles
 - `app/js/features/clone.js` — clone a public repo from its URL
+- `app/assets/banner.svg` — README banner

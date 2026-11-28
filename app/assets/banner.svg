@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-label="GitPilot, GitHub Command Center">
+<style>.a{animation:f 9s ease-in-out infinite alternate}.b{animation:f 12s ease-in-out -4s infinite alternate-reverse}.n{animation:t 5s ease-in-out infinite alternate;transform-origin:600px 82px}.l{stroke-dasharray:12 12;animation:d 1.6s linear infinite}text{font-family:'Segoe UI',system-ui,sans-serif;text-anchor:middle}@keyframes f{to{transform:translate(120px,35px)}}@keyframes t{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}@keyframes d{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#7C5CFC"/><stop offset=".5" stop-color="#4F8CFF"/><stop offset="1" stop-color="#2DD4BF"/></linearGradient><filter id="s" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="55"/></filter><clipPath id="c"><rect width="1200" height="340" rx="28"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="1200" height="340" fill="#06080E"/>
+<g filter="url(#s)" opacity=".55"><circle class="a" cx="180" cy="80" r="120" fill="#7C5CFC"/><circle class="b" cx="990" cy="260" r="130" fill="#2DD4BF"/><circle class="a" cx="880" cy="40" r="80" fill="#F472B6"/><circle class="b" cx="330" cy="310" r="90" fill="#4F8CFF"/></g>
+<rect x="558" y="40" width="84" height="84" rx="24" fill="url(#g)"/><path class="n" d="M600 54l15 44-15-7-15 7z" fill="#fff"/>
+<text x="600" y="212" font-size="76" font-weight="800" fill="#fff">GitPilot</text>
+<text x="600" y="256" font-size="25" fill="#B8C2D9">Your GitHub command center, right in your pocket</text>
+<path class="l" d="M360 292H840" stroke="url(#g)" stroke-width="4" stroke-linecap="round" fill="none"/></g></svg>
