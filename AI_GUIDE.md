@@ -1,5 +1,7 @@
 # AI_GUIDE.md - read this FIRST (written for AI assistants and new people)
 
+> Code moved from index.html into app/ (css, js, assets). Old index.html line references below are outdated.
+
 You are working on **GitHub**. File types here: .md x8, .py x2, .yml x1, none x1, .html x1, .json x1. This file tells you where things are and how work is done here, so you do not have to explore. **Every token and every minute counts.**
 
 ## Project in 10 lines  (FILL THIS IN - the single most valuable section)

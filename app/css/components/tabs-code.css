@@ -1,0 +1,8 @@
+.tabs{display:flex;gap:4px;padding:5px;margin:20px 0 18px;background:var(--card);border:1px solid var(--bd);border-radius:15px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:36px;border:0;background:transparent;color:var(--tx2);border-radius:11px;padding:0 16px}
+.tabs button:hover{color:var(--tx);background:var(--elev)}
+.tabs button.on{color:#fff;background:var(--g);box-shadow:0 6px 16px -6px #7C5CFC99}
+pre{margin:10px 0;padding:14px 16px;background:color-mix(in srgb,var(--bg) 75%,var(--card));border:1px solid var(--bd);border-radius:13px;overflow:auto;font:12.5px/1.65 var(--mono);max-height:440px;tab-size:2}
+pre div{padding:0 6px;margin:0 -6px;border-radius:4px;white-space:pre}
+.add{color:var(--ok)}.del{color:var(--bad)}
+pre .add{background:color-mix(in srgb,var(--ok) 11%,transparent)}pre .del{background:color-mix(in srgb,var(--bad) 11%,transparent)}

@@ -1,0 +1,3 @@
+function newRel(){form('New release',[{l:'Tag',n:'t'},{l:'Title',n:'n'},{l:'Notes (Markdown)',n:'b',t:'area'},{l:'Draft',n:'d',t:'check'},{l:'Prerelease',n:'p',t:'check'},{l:'Auto-generate notes via GitHub',n:'g',t:'check'}],async v=>{
+  if(!v.t)throw Error('Tag required');const r=await gh(rp()+'/releases',{method:'POST',body:{tag_name:v.t,name:v.n||v.t,body:v.b,draft:v.d,prerelease:v.p,generate_release_notes:v.g,target_commitish:S.branch}});toast('Release created');T.releases()})}
+function delRel(k){const r=cache.r[k];confirmD(`Delete release <b>${esc(r.tag_name)}</b>? The git tag stays.`,async()=>{await gh(`${rp()}/releases/${r.id}`,{method:'DELETE'});toast('Deleted');T.releases()})}

@@ -1,0 +1,2 @@
+.bar{height:10px;border-radius:99px;display:flex;overflow:hidden;background:var(--elev);gap:2px}.bar div{transition:width .6s var(--ease)}
+.sk{height:84px;border-radius:var(--r);background:linear-gradient(100deg,var(--card) 20%,var(--hov) 40%,var(--card) 60%);background-size:250% 100%;animation:sk 1.3s linear infinite}@keyframes sk{to{background-position:-250% 0}}

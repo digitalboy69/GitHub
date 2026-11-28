@@ -3,428 +3,53 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GitPilot — GitHub Command Center</title>
 <meta name="theme-color" content="#06080E">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237C5CFC'/%3E%3Cstop offset='1' stop-color='%234F8CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 6l5 12-5-2-5 2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="app/assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
-<script>(function(){var t;try{t=localStorage.getItem('gp.theme')}catch(e){}if(t!='light'&&t!='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.t=t})()</script>
-<style>
-:root{color-scheme:dark;--bg:#06080E;--side:#0A0E16;--card:#0F141E;--elev:#161D2A;--hov:#1B2434;--bd:#212A3A;--tx:#EDF0F7;--tx2:#8D9AB0;--p:#7C5CFC;--s:#4F8CFF;--ok:#34D399;--warn:#FBBF24;--bad:#F87171;--g:linear-gradient(135deg,var(--p),var(--s));--r:16px;--sh:0 1px 2px #0005,0 14px 34px -16px #000a;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
-:root[data-t=light]{color-scheme:light;--bg:#F3F5FB;--side:#FFFFFF;--card:#FFFFFF;--elev:#EEF1F8;--hov:#E8ECF6;--bd:#E0E5F0;--tx:#0E1320;--tx2:#5A6679;--sh:0 1px 2px #1b25410d,0 14px 34px -16px #1b254133}
-*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--bd) transparent}
-::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:9px}::-webkit-scrollbar-track{background:transparent}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.55 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 88% -8%,#7C5CFC2e,transparent 70%),radial-gradient(760px 460px at -6% 108%,#4F8CFF26,transparent 70%),radial-gradient(500px 300px at 50% 40%,#7C5CFC0d,transparent 70%)}
-:root[data-t=light] body::before{background:radial-gradient(900px 520px at 88% -8%,#7C5CFC1f,transparent 70%),radial-gradient(760px 460px at -6% 108%,#4F8CFF1c,transparent 70%)}
-a{color:var(--s);text-decoration:none;transition:.2s}a:hover{filter:brightness(1.2);text-decoration:underline}
-code{font:12.5px var(--mono);background:var(--elev);border:1px solid var(--bd);padding:1px 6px;border-radius:6px}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--s);outline-offset:2px}
-button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;font-size:13.5px;font-weight:550;line-height:1;white-space:nowrap;background:var(--elev);border:1px solid var(--bd);border-radius:11px;color:var(--tx);cursor:pointer;transition:transform .15s var(--ease),background .2s,border-color .2s,box-shadow .2s,filter .2s;-webkit-tap-highlight-color:transparent;user-select:none}
-button:hover,.btn:hover{background:var(--hov);border-color:color-mix(in srgb,var(--p) 55%,var(--bd))}
-button:active,.btn:active{transform:scale(.96)}
-button.pri{background:var(--g);border:0;color:#fff;box-shadow:0 6px 20px -6px #7C5CFC99,inset 0 1px 0 #ffffff33}
-button.pri:hover{filter:brightness(1.1);box-shadow:0 10px 26px -6px #7C5CFCaa,inset 0 1px 0 #ffffff33}
-button.dan{color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--elev));border-color:color-mix(in srgb,var(--bad) 28%,var(--bd))}
-button.dan:hover{background:color-mix(in srgb,var(--bad) 18%,var(--elev));border-color:var(--bad)}
-.btn input[type=checkbox]{margin:0}
-input,select,textarea{width:100%;background:color-mix(in srgb,var(--bg) 70%,var(--card));border:1px solid var(--bd);border-radius:11px;padding:9px 12px;min-height:38px;transition:border-color .2s,box-shadow .2s,background .2s}
-input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--tx2) 65%,transparent)}
-input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--p) 40%,var(--bd))}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 28%,transparent)}
-select{appearance:none;-webkit-appearance:none;padding-right:32px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238D9AB0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
-input[type=checkbox]{width:18px;min-height:18px;height:18px;padding:0;accent-color:var(--p);cursor:pointer}
-textarea{font:13px/1.65 var(--mono);min-height:320px;resize:vertical;tab-size:2}
-label{display:block;margin:14px 0 6px;font-size:12.5px;font-weight:550;color:var(--tx2)}
-.btn{margin:0;font-weight:500}
+<script src="app/js/core/theme-boot.js"></script>
 
-#app{display:flex;min-height:100vh;min-height:100dvh}
-aside{width:252px;flex-shrink:0;position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:2px;padding:20px 12px 14px;background:color-mix(in srgb,var(--side) 80%,transparent);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-right:1px solid var(--bd);z-index:40;transition:transform .4s var(--ease)}
-aside h1{display:flex;align-items:center;gap:10px;margin:0 6px 20px;font-size:18px;font-weight:750;letter-spacing:-.02em}
-.lg{flex-shrink:0;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--g);font-size:18px;box-shadow:0 6px 18px -4px #7C5CFC99}
-.nav{position:relative;display:flex;justify-content:flex-start;gap:10px;width:100%;min-height:42px;padding:0 14px;border:0;background:none;color:var(--tx2);font-size:14px;font-weight:550;border-radius:12px;text-align:left}
-.nav:hover{background:var(--elev);color:var(--tx);border:0}
-.nav.on{color:var(--tx);background:linear-gradient(90deg,color-mix(in srgb,var(--p) 22%,transparent),transparent 92%)}
-.nav.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--g)}
-.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
-.me img{width:36px;height:36px;border-radius:50%}.me b{display:block;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.me>div{min-width:0}
-.foot{margin:10px 6px 0;font-size:11.5px;line-height:1.45;color:var(--tx2)}
-#scrim{display:none}
-main{flex:1;min-width:0;display:flex;flex-direction:column}
-header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;height:62px;padding:0 28px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid color-mix(in srgb,var(--bd) 80%,transparent)}
-header .sp{flex:1}#menu{display:none;width:38px;padding:0;font-size:17px}.ic{width:38px;padding:0;font-size:15px}
-header .un{font-weight:650}
-header select{width:auto;max-width:190px;min-height:36px;border-radius:99px;padding-left:14px;background-color:var(--elev)}
-.av{width:32px;height:32px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--bg),0 0 0 4px color-mix(in srgb,var(--p) 55%,transparent)}
-#main{width:100%;max-width:1260px;margin:0 auto;padding:30px 32px 80px}
-#main>*{animation:in .55s var(--ease) both}#main>*:nth-child(2){animation-delay:.04s}#main>*:nth-child(3){animation-delay:.08s}#main>*:nth-child(4){animation-delay:.12s}#main>*:nth-child(5){animation-delay:.16s}#main>*:nth-child(n+6){animation-delay:.2s}
-@keyframes in{from{opacity:0;transform:translateY(12px)}}@keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}@keyframes tin{from{opacity:0;transform:translateX(24px) scale(.95)}}
-h2{margin:0 0 6px;font-size:28px;font-weight:750;letter-spacing:-.03em;line-height:1.2}
-h3{margin:26px 0 12px;font-size:15px;font-weight:650;letter-spacing:-.01em}
-.dim{color:var(--tx2);font-size:12.5px}
-.sp{flex:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:18px;box-shadow:var(--sh);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
-.grid .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--p) 60%,var(--bd));box-shadow:0 18px 40px -18px #7C5CFC66}
-.card.warn,.card.bad{background:color-mix(in srgb,currentColor 7%,var(--card));border-color:color-mix(in srgb,currentColor 30%,var(--bd))}
-.m{font-size:34px;font-weight:750;letter-spacing:-.03em;line-height:1.15;margin-top:4px;background:linear-gradient(90deg,var(--tx),var(--s));-webkit-background-clip:text;background-clip:text;color:transparent}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}.row>input{flex:1;min-width:150px;width:auto}.row>select{flex:0 1 190px;min-width:130px;width:auto}
-.list{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
-.item{position:relative;display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--bd);cursor:pointer;transition:background .2s,padding .25s var(--ease)}
-.item:last-child{border-bottom:0}
-.item:hover{background:var(--hov);padding-left:22px}
-.item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--g);opacity:0;transition:opacity .2s}.item:hover::before{opacity:1}
-.item .g{flex:1;min-width:0}.item b{word-break:break-word;font-weight:620}
-.item .g .dim{margin-top:2px;overflow:hidden;text-overflow:ellipsis}
-.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:600;line-height:1;padding:4px 9px;border-radius:99px;color:var(--tx2);background:color-mix(in srgb,currentColor 11%,transparent);border:1px solid color-mix(in srgb,currentColor 26%,transparent);vertical-align:middle}
-.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
-.tabs{display:flex;gap:4px;padding:5px;margin:20px 0 18px;background:var(--card);border:1px solid var(--bd);border-radius:15px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:0 0 auto;min-height:36px;border:0;background:transparent;color:var(--tx2);border-radius:11px;padding:0 16px}
-.tabs button:hover{color:var(--tx);background:var(--elev)}
-.tabs button.on{color:#fff;background:var(--g);box-shadow:0 6px 16px -6px #7C5CFC99}
-pre{margin:10px 0;padding:14px 16px;background:color-mix(in srgb,var(--bg) 75%,var(--card));border:1px solid var(--bd);border-radius:13px;overflow:auto;font:12.5px/1.65 var(--mono);max-height:440px;tab-size:2}
-pre div{padding:0 6px;margin:0 -6px;border-radius:4px;white-space:pre}
-.add{color:var(--ok)}.del{color:var(--bad)}
-pre .add{background:color-mix(in srgb,var(--ok) 11%,transparent)}pre .del{background:color-mix(in srgb,var(--bad) 11%,transparent)}
-dialog{margin:auto;padding:24px;width:min(540px,calc(100vw - 24px));max-height:90vh;max-height:90dvh;overflow:auto;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:22px;box-shadow:0 40px 90px -24px #000c}
-dialog[open]{animation:pop .35s var(--ease)}
-dialog::backdrop{background:#02040acc;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:fade .3s}
-:root[data-t=light] dialog::backdrop{background:#1b254155}
-dialog h3{margin:0 0 4px;font-size:18px;letter-spacing:-.02em}dialog p{color:var(--tx2);margin:8px 0}
-#toast{position:fixed;inset:auto 20px 20px auto;width:380px;max-width:calc(100vw - 24px);margin:0;padding:0;border:0;background:transparent;overflow:visible;z-index:99;align-items:flex-end;display:flex;flex-direction:column;gap:10px;pointer-events:none}
-#toast div{pointer-events:auto;max-width:380px;padding:12px 16px;background:color-mix(in srgb,var(--elev) 92%,transparent);backdrop-filter:blur(14px);border:1px solid var(--bd);border-left:3px solid var(--p);border-radius:13px;box-shadow:0 18px 40px -14px #000a;animation:tin .4s var(--ease);word-break:break-word}
-.bar{height:10px;border-radius:99px;display:flex;overflow:hidden;background:var(--elev);gap:2px}.bar div{transition:width .6s var(--ease)}
-.sk{height:84px;border-radius:var(--r);background:linear-gradient(100deg,var(--card) 20%,var(--hov) 40%,var(--card) 60%);background-size:250% 100%;animation:sk 1.3s linear infinite}@keyframes sk{to{background-position:-250% 0}}
-#conn{max-width:470px;margin:0 auto;padding:9vh 18px 40px;animation:in .6s var(--ease) both}
-#conn h1{display:flex;align-items:center;gap:14px;font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:0 0 8px}#conn h1 .lg{width:48px;height:48px;border-radius:15px;font-size:26px}.gt{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-#conn>p.dim{font-size:15px;margin:0 0 22px}
-#conn .card{padding:22px;border-radius:20px}
-#conn .item{padding:12px 14px}#conn .list{box-shadow:none}
-.scroll{overflow-x:auto}
-.dz{border:2px dashed color-mix(in srgb,var(--p) 40%,var(--bd));border-radius:20px;padding:36px 18px;text-align:center;background:color-mix(in srgb,var(--p) 4%,var(--card));transition:.3s var(--ease)}
-.dz:hover{border-color:var(--p)}.dz.hot{border-color:var(--p);background:color-mix(in srgb,var(--p) 14%,var(--card));transform:scale(1.015)}.big{font-size:42px;line-height:1;margin-bottom:8px}.dz .row{justify-content:center}
-.pbar{height:8px;background:var(--elev);border-radius:99px;overflow:hidden;margin:14px 0}.pbar i{display:block;height:100%;width:0;border-radius:99px;background:var(--g);box-shadow:0 0 14px #7C5CFC88;transition:width .35s var(--ease)}
-::selection{background:color-mix(in srgb,var(--p) 40%,transparent)}
-.guard{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding:16px 18px}.guard .gi{font-size:30px;line-height:1}.guard.on{border-color:color-mix(in srgb,var(--ok) 40%,var(--bd));background:color-mix(in srgb,var(--ok) 6%,var(--card))}.guard.off{border-color:color-mix(in srgb,var(--warn) 45%,var(--bd));background:color-mix(in srgb,var(--warn) 7%,var(--card))}
-.sw{position:relative;flex-shrink:0;display:block;width:52px;height:30px;margin:0}.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
-.sw i{position:absolute;inset:0;border-radius:99px;background:var(--elev);border:1px solid var(--bd);transition:.3s var(--ease)}.sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0006;transition:transform .3s var(--ease)}
-.sw input:checked+i{background:var(--ok);border-color:var(--ok)}.sw input:checked+i::after{transform:translateX(22px)}.sw input:focus-visible+i{outline:2px solid var(--s);outline-offset:2px}
-.opt{display:block;width:100%;height:auto;margin:10px 0 0;padding:14px 16px;text-align:left;white-space:normal;line-height:1.45;border-radius:15px}.opt b{font-size:14.5px}.opt .dim{margin-top:4px}.opt.rec{border-color:color-mix(in srgb,var(--ok) 50%,var(--bd));background:color-mix(in srgb,var(--ok) 7%,var(--elev))}
-details summary{list-style:none}details summary::-webkit-details-marker{display:none}details summary::before{content:"▸ ";transition:.2s}details[open] summary::before{content:"▾ "}
-@media(max-width:1000px){#main{padding:26px 22px 70px}header{padding:0 18px}}
-@media(max-width:860px){
- aside{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);transform:translateX(-104%);background:var(--side);box-shadow:20px 0 60px -10px #000a}
- aside.open{transform:none}
- #sb.open+#scrim{display:block;position:fixed;inset:0;z-index:30;background:#02040a99;backdrop-filter:blur(4px);animation:fade .3s}
- #menu{display:inline-flex}}
-@media(max-width:640px){
- body{font-size:14px}h2{font-size:23px}
- #main{padding:18px 14px 70px}header{height:58px;padding:0 10px;gap:8px}header .un{display:none}header select{max-width:132px}
- .grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:14px}.m{font-size:27px}
- .row{gap:8px}.row>input,.row>select{flex:1 1 100%;max-width:none}
- .item{flex-wrap:wrap;padding:13px 14px}.item:hover{padding-left:14px}.item .g{flex:1 1 100%}
- .tabs{margin:16px -4px 14px}
- #toast{inset:auto 12px 12px 12px;width:auto}#toast div{max-width:none}
- dialog{margin:auto 0 0;width:100%;max-width:none;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
- #conn{padding-top:6vh}#conn h1{font-size:32px}
- .dz{padding:26px 12px}}
-@media(max-width:380px){.grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style></head>
+<!-- Styles: order matters -->
+<link rel="stylesheet" href="app/css/base/variables.css">
+<link rel="stylesheet" href="app/css/base/global.css">
+<link rel="stylesheet" href="app/css/components/forms-buttons.css">
+<link rel="stylesheet" href="app/css/layout/app-shell.css">
+<link rel="stylesheet" href="app/css/base/typography.css">
+<link rel="stylesheet" href="app/css/components/cards-lists.css">
+<link rel="stylesheet" href="app/css/components/tabs-code.css">
+<link rel="stylesheet" href="app/css/components/dialog-toast.css">
+<link rel="stylesheet" href="app/css/components/loaders.css">
+<link rel="stylesheet" href="app/css/pages/connect.css">
+<link rel="stylesheet" href="app/css/pages/push.css">
+<link rel="stylesheet" href="app/css/responsive.css">
+</head>
 <body>
 <div id="app"></div><div id="toast" popover="manual"></div><dialog id="dlg"></dialog>
-<script>
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let S={token:null,user:null,repo:null,branch:null,tab:'files',path:'',view:'dash'},R=[],cache={};
-const ago=d=>{if(!d)return'—';const s=(Date.now()-new Date(d))/1e3;return s<3600?Math.max(1,s/60|0)+'m ago':s<86400?(s/3600|0)+'h ago':(s/86400|0)+'d ago'};
-function toast(m,e){const d=document.createElement('div');d.textContent=m;if(e)d.style.borderLeftColor='var(--bad)';$('#toast').append(d);if($('#dlg').open){const t=$('#toast');try{t.hidePopover()}catch{}try{t.showPopover()}catch{}}setTimeout(()=>d.remove(),5000)}
-async function gh(p,o={}){
-  const r=await fetch(p.startsWith('http')?p:'https://api.github.com'+p,{...o,headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+S.token,...(o.body?{'Content-Type':'application/json'}:{})},body:o.body?JSON.stringify(o.body):undefined});
-  if(r.status==204)return null;
-  const t=await r.text();let j;try{j=JSON.parse(t)}catch{j=t}
-  if(!r.ok){const m=j?.message||r.statusText;
-    throw new Error(r.status==401?'Token invalid, expired or revoked.':r.status==403?(r.headers.get('x-ratelimit-remaining')=='0'?'Rate limit hit — resets '+new Date(r.headers.get('x-ratelimit-reset')*1e3).toLocaleTimeString():'Forbidden: token lacks permission. '+m):r.status==404?'Not found, or your token cannot see it. '+m:r.status==409?'Conflict — the file/branch changed on GitHub. Reload and retry. '+m:r.status==422?'Rejected by GitHub: '+m+(j.errors?' '+JSON.stringify(j.errors):''):m)}
-  return j}
-const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
-const enc=t=>{let b=new TextEncoder().encode(t),s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
-function form(title,fields,cb,ok='Submit'){
-  const d=$('#dlg');d.innerHTML=`<form method="dialog"><h3 style="margin-top:0">${title}</h3>${fields.map(f=>`<label>${f.l}</label>`+(f.t=='select'?`<select name="${f.n}">${f.o.map(o=>`<option ${o==f.v?'selected':''}>${esc(o)}</option>`).join('')}</select>`:f.t=='area'?`<textarea name="${f.n}" style="min-height:120px">${esc(f.v||'')}</textarea>`:f.t=='check'?`<input type="checkbox" name="${f.n}" style="width:auto" ${f.v?'checked':''}>`:`<input name="${f.n}" type="${f.t=='pw'?'password':'text'}" autocomplete="off" value="${esc(f.v||'')}" placeholder="${esc(f.p||'')}">`)).join('')}<div class="row" style="justify-content:flex-end;margin-top:16px"><button value="x">Cancel</button><button class="pri" id="ok">${ok}</button></div></form>`;
-  d.showModal();
-  d.querySelector('#ok').onclick=async e=>{e.preventDefault();const v={};d.querySelectorAll('[name]').forEach(i=>v[i.name]=i.type=='checkbox'?i.checked:i.value.trim());
-    try{await cb(v);d.close()}catch(x){toast(x.message,1)}}}
-const confirmD=(msg,fn)=>form('Confirm',[{l:msg,t:'x',n:'_',v:''}].slice(0,0),fn,'Confirm')||($('#dlg form').insertAdjacentHTML('afterbegin','')||$('#dlg h3').insertAdjacentHTML('afterend',`<p>${msg}</p>`));
-function head(){const pn=(P.list.find(x=>x.id==P.active)||{}).name||'';return `<aside id="sb"><h1><span class="lg">🧭</span>GitPilot</h1>${[['dash','🏠','Dashboard'],['repos','📦','Repositories'],['notes','🔔','Notifications'],['auto','⚡','Automate']].map(([k,i,l])=>`<button class="nav ${S.view==k?'on':''}" onclick="go('${k}')"><span>${i}</span>${l}</button>`).join('')}<div class="me"><img src="${esc(S.user.avatar_url)}" alt=""><div><b>${esc(S.user.login)}</b><span class="dim">${esc(pn||'profile')}</span></div></div><div class="foot">Tokens are saved in this browser (localStorage). Use minimal-scope tokens; delete a profile to remove its token.</div></aside><div id="scrim" onclick="$('#sb').classList.remove('open')"></div>`}
-function shell(){$('#app').innerHTML=head()+`<main><header><button id="menu" class="ic" aria-label="Menu" onclick="$('#sb').classList.toggle('open')">☰</button><span class="sp"></span><button class="ic" title="Toggle light/dark" aria-label="Toggle theme" onclick="toggleTheme()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><select id="psw" title="Switch profile" onchange="switchP(this.value)">${P.list.map(p=>`<option value="${p.id}" ${p.id==P.active?'selected':''}>${esc(p.name)}</option>`).join('')}<option value="__m">⚙ Manage profiles…</option></select><img class="av" src="${esc(S.user.avatar_url)}" alt=""><b class="un">${esc(S.user.login)}</b><button onclick="disc()">Disconnect</button></header><div id="main"></div></main>`}
-const setTheme=t=>{document.documentElement.dataset.t=t;try{localStorage.setItem('gp.theme',t)}catch{}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t=='light'?'#F3F5FB':'#06080E'};
-const toggleTheme=()=>setTheme(document.documentElement.dataset.t=='light'?'dark':'light');
-/* ---------- Profiles (saved in localStorage) ---------- */
-const LS='gitpilot.profiles.v1';let P={list:[],active:null};
-function pload(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j&&Array.isArray(j.list))P={list:j.list.filter(x=>x&&x.id&&x.token),active:j.active||null}}catch{}}
-function psave(){try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){toast('Could not save to browser storage: '+e.message,1)}}
-const pid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const mask=t=>t.length>10?t.slice(0,4)+'••••'+t.slice(-4):'••••';
-async function whoami(t){const o=S.token;S.token=t;try{return await gh('/user')}finally{S.token=o}}
-const blank=()=>({token:null,user:null,repo:null,branch:null,tab:'files',path:'',view:'dash'});
-async function login(p){const u=await whoami(p.token);
-  S={...blank(),token:p.token,user:u};R=[];cache={};Q=[];
-  p.login=u.login;p.avatar=u.avatar_url;if(!P.list.includes(p))P.list.push(p);P.active=p.id;psave();shell();go('dash')}
-async function useProfile(id){const p=P.list.find(x=>x.id==id);if(!p)return;try{await login(p)}catch(e){toast(p.name+': '+e.message,1);if(!S.token)connect()}}
-function switchP(v){if(v=='__m'){const s=$('#psw');if(s)s.value=P.active;return manageP()}if(v!=P.active)useProfile(v).then(()=>{const s=$('#psw');if(s)s.value=P.active})}
-function connect(){$('#app').innerHTML=`<div id="conn"><h1><span class="lg">🧭</span><span class="gt">GitPilot</span></h1><p class="dim">Your entire GitHub universe. One command center.</p>
-${P.list.length?`<div class="card" style="margin-bottom:16px"><b>Saved profiles</b><div class="list" style="margin-top:8px">${P.list.map(p=>`<div class="item" onclick="useProfile('${p.id}')"><div class="g"><b>${esc(p.name)}</b><div class="dim">${esc(p.login?'@'+p.login:'not verified yet')} · ${esc(mask(p.token))}</div></div><button class="pri">Connect</button></div>`).join('')}</div><div class="row"><button onclick="manageP()">⚙ Manage profiles</button></div></div>`:''}
-<div class="card"><b>${P.list.length?'Add another profile':'Add a profile'}</b><label>Profile name</label><input id="pn" placeholder="e.g. Personal, Work" autocomplete="off"><label>Personal Access Token</label><div class="row"><input id="tk" type="password" placeholder="github_pat_… or ghp_…" autocomplete="off"><button onclick="const t=$('#tk');t.type=t.type=='password'?'text':'password'">👁</button></div><button class="pri" style="width:100%" onclick="addProfile()">Save &amp; connect</button><p class="dim">Profiles (name + token) are saved in this browser's localStorage so you stay connected next time. The token is sent only to api.github.com. Anyone with access to this browser profile can read it, so use minimal-scope tokens and don't use this on shared computers. For production, use a backend session or OAuth/GitHub App flow.</p><p class="dim">Create one at <a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">GitHub settings</a>. Read-only views need read scopes; editing needs Contents/Issues/Pull requests/Actions write. Classic tokens: <code>repo</code>, <code>workflow</code>, <code>notifications</code>.</p></div></div>`}
-async function addProfile(){const t=$('#tk').value.trim(),n=$('#pn').value.trim();if(!t)return toast('Enter a token',1);
-  let p=P.list.find(x=>x.token==t);if(!p)p={id:pid(),name:n,token:t};else if(n)p.name=n;
-  try{const u=await whoami(t);if(!p.name)p.name=u.login;await login(p)}catch(e){toast(e.message,1)}}
-function after(){if(!S.user)return connect();const s=$('#psw');if(s)s.innerHTML=P.list.map(p=>`<option value="${p.id}" ${p.id==P.active?'selected':''}>${esc(p.name)}</option>`).join('')+'<option value="__m">⚙ Manage profiles…</option>'}
-function manageP(){const d=$('#dlg');d.innerHTML=`<h3 style="margin-top:0">Profiles</h3><div class="list">${P.list.map(p=>`<div class="item" style="cursor:default"><div class="g"><b>${esc(p.name)}</b> ${p.id==P.active?'<span class="tag ok">active</span>':''}<div class="dim">${esc(p.login?'@'+p.login:'')} · ${esc(mask(p.token))}</div></div><button onclick="editP('${p.id}')">Edit</button><button class="dan" onclick="delP('${p.id}')">Delete</button></div>`).join('')||'<div class="item dim">No profiles saved</div>'}</div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="pri" onclick="addPD()">＋ Add profile</button><button onclick="$('#dlg').close()">Close</button></div>`;if(!d.open)d.showModal()}
-function addPD(){$('#dlg').close();form('Add profile',[{l:'Profile name',n:'n',p:'e.g. Work'},{l:'Personal Access Token',n:'t',t:'pw',p:'github_pat_… or ghp_…'}],async v=>{
-  if(!v.t)throw Error('Token required');if(P.list.some(x=>x.token==v.t))throw Error('This token is already saved');
-  const u=await whoami(v.t);P.list.push({id:pid(),name:v.n||u.login,token:v.t,login:u.login,avatar:u.avatar_url});psave();toast('Saved '+(v.n||u.login));setTimeout(()=>{after();manageP()},0)},'Verify & save')}
-function editP(id){const p=P.list.find(x=>x.id==id);if(!p)return;$('#dlg').close();form('Edit profile',[{l:'Profile name',n:'n',v:p.name},{l:'New token (leave blank to keep current)',n:'t',t:'pw'}],async v=>{
-  let u=null;if(v.t&&v.t!=p.token){if(P.list.some(x=>x.token==v.t&&x!=p))throw Error('This token is already saved');u=await whoami(v.t)}
-  p.name=v.n||p.name;if(u){p.token=v.t;p.login=u.login;p.avatar=u.avatar_url;if(p.id==P.active)S.token=v.t}
-  psave();toast('Profile updated');setTimeout(()=>{after();manageP()},0)},'Save')}
-function delP(id){const p=P.list.find(x=>x.id==id);if(!p)return;$('#dlg').close();confirmD(`Delete profile <b>${esc(p.name)}</b>? Its token is removed from this browser.`,async()=>{
-  P.list=P.list.filter(x=>x.id!=id);const was=P.active==id;if(was)P.active=null;psave();toast('Profile deleted');
-  if(was)disc();else setTimeout(()=>{after();manageP()},0)})}
-function disc(){P.active=null;psave();S=blank();R=[];cache={};Q=[];connect()}
-function go(v){S.view=v;if(v!='auto')S.repo=null;shell();$('#main').innerHTML='<div class="sk"></div>';({dash,repos,notes,auto})[v]()}
-const main=h=>$('#main').innerHTML=h,err=e=>main(`<div class="card bad">⚠ ${esc(e.message)}</div>`);
-async function load(){if(!R.length)R=await gh('/user/repos?per_page=100&sort=pushed&affiliation=owner,collaborator,organization_member');return R}
-async function dash(){try{const r=await load(),own=r.filter(x=>x.owner.login==S.user.login),L={};r.forEach(x=>x.language&&(L[x.language]=(L[x.language]||0)+1));
-  const tot=Object.values(L).reduce((a,b)=>a+b,0),cols=['#7C5CFC','#4F8CFF','#32D583','#F5B942','#F97066','#9BA7BA'];
-  main(`<h2>Welcome, ${esc(S.user.name||S.user.login)} 👋</h2><div class="dim">Connected as ${esc(S.user.login)} · synced ${new Date().toLocaleTimeString()}</div>
-  <div class="row"><button class="pri" onclick="newRepo()">＋ New repository</button><button onclick="go('repos')">Browse repositories</button></div>
-  <div class="grid" style="margin:12px 0">${[['Accessible repos',r.length],['Owned',own.length],['Stars (loaded repos)',r.reduce((a,x)=>a+x.stargazers_count,0)],['Open issues + PRs',r.reduce((a,x)=>a+x.open_issues_count,0)]].map(([a,b])=>`<div class="card"><div class="dim">${a}</div><div class="m">${b}</div></div>`).join('')}</div>
-  <div class="dim">Metrics cover the first 100 repos GitHub returned. GitHub counts PRs inside "open issues".</div>
-  <h3>Languages</h3><div class="card"><div class="bar">${Object.entries(L).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v],i)=>`<div title="${k}" style="width:${v/tot*100}%;background:${cols[i]}"></div>`).join('')}</div><div class="dim" style="margin-top:6px">${Object.entries(L).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>k+' '+v).join(' · ')||'No language data'}</div></div>
-  <h3>Recently pushed</h3><div class="list">${r.slice(0,8).map(x=>repoRow(x)).join('')}</div>`)}catch(e){err(e)}}
-const repoRow=x=>`<div class="item" onclick="openRepo('${x.full_name}')"><div class="g"><b>${esc(x.full_name)}</b> <span class="tag">${x.private?'private':'public'}</span> ${x.archived?'<span class="tag warn">archived</span>':''}<div class="dim">${esc(x.description||'')}</div></div><div class="dim">${x.language||''} ★${x.stargazers_count} · ${ago(x.pushed_at)}</div></div>`;
-function repos(){load().then(()=>{main(`<h2>Repositories</h2><div class="row"><input id="q" placeholder="Search name or description" oninput="rl()"><select id="vi" onchange="rl()"><option value="">All</option><option>public</option><option>private</option></select><select id="ow" onchange="rl()"><option value="">All owners</option>${[...new Set(R.map(x=>x.owner.login))].map(o=>`<option>${o}</option>`).join('')}</select><select id="lg" onchange="rl()"><option value="">All languages</option>${[...new Set(R.map(x=>x.language).filter(Boolean))].map(o=>`<option>${o}</option>`).join('')}</select><select id="so" onchange="rl()"><option value="pushed_at">Recently pushed</option><option value="name">Name</option><option value="stargazers_count">Stars</option><option value="created_at">Created</option></select><button class="pri" onclick="newRepo()">＋ New</button></div><div class="list" id="rl"></div>`);rl()}).catch(err)}
-function rl(){const q=$('#q').value.toLowerCase(),v=$('#vi').value,o=$('#ow').value,l=$('#lg').value,s=$('#so').value;
-  const a=R.filter(x=>(!q||(x.name+(x.description||'')).toLowerCase().includes(q))&&(!v||(x.private?'private':'public')==v)&&(!o||x.owner.login==o)&&(!l||x.language==l)).sort((a,b)=>s=='name'?a.name.localeCompare(b.name):s=='stargazers_count'?b[s]-a[s]:new Date(b[s])-new Date(a[s]));
-  $('#rl').innerHTML=a.map(repoRow).join('')||'<div class="item dim">No matches</div>'}
-function newRepo(){form('New repository',[{l:'Name',n:'name'},{l:'Description',n:'description'},{l:'Visibility',n:'vis',t:'select',o:['public','private']},{l:'Initialize with README',n:'auto',t:'check',v:1},{l:'.gitignore template (e.g. Node)',n:'gi'},{l:'License key (e.g. mit)',n:'li'}],async v=>{
-  if(!/^[\w.-]+$/.test(v.name))throw Error('Name may only contain letters, numbers, - _ .');
-  const r=await gh('/user/repos',{method:'POST',body:{name:v.name,description:v.description,private:v.vis=='private',auto_init:v.auto,gitignore_template:v.gi||undefined,license_template:v.li||undefined}});R=[];toast('Created '+r.full_name);openRepo(r.full_name)},'Create')}
-async function openRepo(fn){S.view='repos';shell();try{const r=await gh('/repos/'+fn);S.repo=r;S.branch=r.default_branch;S.tab='files';S.path='';rv()}catch(e){err(e)}}
-const tabs=['files','push','tree','branches','commits','issues','pulls','actions','releases'];
-function rv(){const r=S.repo;main(`<h2>${esc(r.full_name)} <span class="tag">${r.private?'private':'public'}</span></h2><div class="dim">${esc(r.description||'')}</div><div class="row"><a href="${r.html_url}" target="_blank" rel="noopener">Open on GitHub ↗</a><button onclick="star()">★ Star</button><button onclick="go('auto')">⚡ Script</button><button class="pri" onclick="zipRepo()">⬇ Download .zip</button><button onclick="arch()">${r.archived?'Unarchive':'Archive'}</button><button onclick="go('repos')">← All repos</button></div><div class="tabs">${tabs.map(t=>`<button class="${S.tab==t?'on':''}" onclick="S.tab='${t}';rv()">${({push:'⚡ Push',tree:'🌳 Structure'}[t]||t[0].toUpperCase()+t.slice(1))}</button>`).join('')}</div><div id="tb"><div class="sk"></div></div>`);T[S.tab]().catch(e=>$('#tb').innerHTML=`<div class="card bad">⚠ ${esc(e.message)}</div>`)}
-const rp=()=>'/repos/'+S.repo.full_name;
-async function star(){try{await gh('/user/starred/'+S.repo.full_name,{method:'PUT'});toast('Starred')}catch(e){toast(e.message,1)}}
-function arch(){const a=!S.repo.archived;confirmD(`${a?'Archive':'Unarchive'} <b>${S.repo.full_name}</b>? ${a?'It becomes read-only.':''}`,async()=>{S.repo=await gh(rp(),{method:'PATCH',body:{archived:a}});toast('Updated');rv()})}
-const brSel=async()=>{const b=await gh(rp()+'/branches?per_page=100');cache.br=b;return `<select id="bs" onchange="S.branch=this.value;S.path='';T.files()">${b.map(x=>`<option ${x.name==S.branch?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`};
-const T={
-async files(){const sel=await brSel(),c=await gh(`${rp()}/contents/${S.path}?ref=${encodeURIComponent(S.branch)}`);
-  if(!Array.isArray(c))return openFile(c);
-  c.sort((a,b)=>(a.type=='dir'?0:1)-(b.type=='dir'?0:1)||a.name.localeCompare(b.name));cache.f=c;
-  $('#tb').innerHTML=`<div class="row">${sel}<span class="dim">/${esc(S.path)}</span>${S.path?`<button onclick="S.path=S.path.split('/').slice(0,-1).join('/');T.files()">↑ Up</button>`:''}<button onclick="T.files()">⟳</button><button class="pri" onclick="newFile()">＋ File</button></div><div class="list">${c.map((f,i)=>`<div class="item" onclick="nav(${i})"><span>${f.type=='dir'?'📁':'📄'}</span><div class="g">${esc(f.name)}</div><span class="dim">${f.type=='file'?(f.size/1024).toFixed(1)+' KB':''}</span></div>`).join('')}</div>`},
-async branches(){const b=await gh(rp()+'/branches?per_page=100');cache.br=b;$('#tb').innerHTML=`<div class="row"><button class="pri" onclick="newBranch()">＋ Branch</button></div><div class="list">${b.map((x,i)=>`<div class="item"><div class="g"><b>${esc(x.name)}</b> ${x.name==S.repo.default_branch?'<span class="tag ok">default</span>':''} ${x.protected?'<span class="tag warn">protected</span>':''}<div class="dim">${x.commit.sha.slice(0,7)}</div></div><button onclick="cmp('${esc(x.name)}')">Compare</button><button class="dan" onclick="delBranch(${i})">Delete</button></div>`).join('')}</div><div id="cmp"></div>`},
-async commits(){const c=await gh(`${rp()}/commits?sha=${encodeURIComponent(S.branch)}&per_page=30`);cache.c=c;$('#tb').innerHTML=`<div class="list">${c.map((x,i)=>`<div class="item" onclick="commit('${x.sha}')"><div class="g"><b>${esc(x.commit.message.split('\n')[0])}</b><div class="dim">${esc(x.commit.author.name)} · ${ago(x.commit.author.date)}</div></div><code>${x.sha.slice(0,7)}</code></div>`).join('')}</div><div id="cd"></div>`},
-async issues(){const st=cache.ist||'open',i=(await gh(`${rp()}/issues?state=${st}&per_page=50`)).filter(x=>!x.pull_request);cache.i=i;$('#tb').innerHTML=`<div class="row"><select onchange="cache.ist=this.value;T.issues()">${['open','closed','all'].map(s=>`<option ${s==st?'selected':''}>${s}</option>`).join('')}</select><button class="pri" onclick="newIssue()">＋ Issue</button></div><div class="list">${i.map((x,k)=>`<div class="item" onclick="issue(${k})"><div class="g"><b>#${x.number} ${esc(x.title)}</b><div class="dim">${esc(x.user.login)} · ${ago(x.updated_at)} ${x.labels.map(l=>`<span class="tag">${esc(l.name)}</span>`).join(' ')}</div></div><span class="${x.state=='open'?'ok':'bad'}">${x.state}</span></div>`).join('')||'<div class="item dim">No issues</div>'}</div><div id="id"></div>`},
-async pulls(){const st=cache.pst||'open',p=await gh(`${rp()}/pulls?state=${st}&per_page=50`);cache.p=p;$('#tb').innerHTML=`<div class="row"><select onchange="cache.pst=this.value;T.pulls()">${['open','closed','all'].map(s=>`<option ${s==st?'selected':''}>${s}</option>`).join('')}</select><button class="pri" onclick="newPR()">＋ Pull request</button></div><div class="list">${p.map((x,k)=>`<div class="item" onclick="pr(${k})"><div class="g"><b>#${x.number} ${esc(x.title)}</b><div class="dim">${esc(x.head.ref)} → ${esc(x.base.ref)} · ${esc(x.user.login)}</div></div><span class="${x.merged_at?'ok':x.state=='open'?'ok':'bad'}">${x.merged_at?'merged':x.state}</span></div>`).join('')||'<div class="item dim">None</div>'}</div><div id="pd"></div>`},
-async actions(){const w=(await gh(rp()+'/actions/runs?per_page=30')).workflow_runs;cache.w=w;$('#tb').innerHTML=`<div class="list scroll">${w.map((x,k)=>`<div class="item" style="cursor:default"><div class="g"><b>${esc(x.name)}</b> <span class="dim">#${x.run_number} · ${esc(x.head_branch)} · ${x.event} · ${esc(x.actor?.login)} · ${ago(x.created_at)}</span><div class="${x.conclusion=='success'?'ok':x.conclusion=='failure'?'bad':'warn'}">${x.status=='completed'?x.conclusion:x.status}</div></div><a href="${x.html_url}" target="_blank" rel="noopener">logs ↗</a><button onclick="wf(${k},'rerun')">Rerun</button><button onclick="wf(${k},'rerun-failed-jobs')">Failed only</button><button class="dan" onclick="wf(${k},'cancel')">Cancel</button></div>`).join('')||'<div class="item dim">No workflow runs (or Actions not enabled)</div>'}</div>`},
-async releases(){const r=await gh(rp()+'/releases?per_page=30');cache.r=r;$('#tb').innerHTML=`<div class="row"><button class="pri" onclick="newRel()">＋ Release</button></div><div class="list">${r.map((x,k)=>`<div class="item" style="cursor:default"><div class="g"><b>${esc(x.name||x.tag_name)}</b> <code>${esc(x.tag_name)}</code> ${x.draft?'<span class="tag">draft</span>':''}${x.prerelease?'<span class="tag warn">pre</span>':''}<div class="dim">${ago(x.published_at||x.created_at)}</div></div><a href="${x.html_url}" target="_blank" rel="noopener">↗</a><button class="dan" onclick="delRel(${k})">Delete</button></div>`).join('')||'<div class="item dim">No releases</div>'}</div>`}};
-let Q=[];const IGN=/(^|\/)(node_modules|\.git|\.DS_Store|__pycache__|dist|\.next)(\/|$)/;
-async function walk(e,p=''){if(e.isFile)return new Promise(r=>e.file(f=>r([{path:p+f.name,file:f}]),()=>r([])));
- const rd=e.createReader(),all=[];for(;;){const b=await new Promise(r=>rd.readEntries(r,()=>r([])));if(!b.length)break;all.push(...b)}
- return(await Promise.all(all.map(c=>walk(c,p+e.name+'/')))).flat()}
-async function drop(ev){ev.preventDefault();const it=[...ev.dataTransfer.items].map(i=>i.webkitGetAsEntry?.()).filter(Boolean);addQ((await Promise.all(it.map(e=>walk(e)))).flat())}
-const pick=el=>{addQ([...el.files].map(f=>({path:f.webkitRelativePath||f.name,file:f})));el.value=''};
-function addQ(a){const m=new Map(Q.map(x=>[x.path,x]));a.forEach(x=>{if(!IGN.test(x.path))m.set(x.path,x)});Q=[...m.values()];qr()}
-const qsz=x=>x.file?x.file.size:x.text.length;
-function qr(){const e=$('#ql');if(!e)return;e.innerHTML=Q.length?`<div class="dim">${Q.length} files · ${(Q.reduce((a,x)=>a+qsz(x),0)/1024).toFixed(1)} KB queued</div><div class="list" style="max-height:260px;overflow:auto">${Q.map((x,i)=>`<div class="item" style="cursor:default;padding:6px 12px"><div class="g">${esc(x.path)}</div><span class="dim">${(qsz(x)/1024).toFixed(1)} KB</span><button onclick="Q.splice(${i},1);qr()">✕</button></div>`).join('')}</div>`:'<div class="dim">Queue is empty</div>'}
-function parsePaste(t){const re=/^(?:#{1,4}\s*|\/\/\s*|#\s*|<!--\s*|={2,}\s*|\*\*)?(?:file(?:name)?:\s*)?`?([\w@.\-\/]+\.\w+)`?(?:\s*(?:-->|={2,}|\*\*))?\s*$/i,out=[];let cur=null,buf=[];
- const fl=()=>{if(cur)out.push({path:cur,text:buf.join('\n').replace(/^\s*```[\w-]*\n/,'').replace(/\n```\s*$/,'').replace(/^\n+|\n+$/g,'')+'\n'})};
- for(const l of t.split('\n')){const m=l.match(re);if(m){fl();cur=m[1];buf=[]}else buf.push(l)}fl();return out}
-const pasteMode=()=>form('Paste AI-generated code',[{l:'Put a line like  ### src/app.js  before each file’s code block',n:'t',t:'area'}],async v=>{const f=parsePaste(v.t);if(!f.length)throw Error('No file headers found. Use ### path/file.ext before each block.');addQ(f);toast(f.length+' files queued')},'Add to queue');
-function asc(paths){const root={};paths.forEach(p=>{let n=root;p.split('/').forEach(s=>n=n[s]??={})});const o=[],rec=(n,pre)=>{const k=Object.keys(n).sort((a,b)=>(Object.keys(n[b]).length>0)-(Object.keys(n[a]).length>0)||a.localeCompare(b));k.forEach((s,i)=>{const l=i==k.length-1;o.push(pre+(l?'└── ':'├── ')+s+(Object.keys(n[s]).length?'/':''));rec(n[s],pre+(l?'    ':'│   '))})};rec(root,'');return o.join('\n')}
-function showTx(id,t,n){cache.tx=t;cache.txn=n;$(id).innerHTML=`<div class="row"><button onclick="navigator.clipboard.writeText(cache.tx);toast('Copied')">Copy</button><button class="pri" onclick="dlTx()">Download .txt</button></div><pre>${esc(t)}</pre>`}
-const dlTx=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cache.tx],{type:'text/plain'}));a.download=cache.txn;a.click()};
-T.tree=async()=>{const t=await gh(`${rp()}/git/trees/${encodeURIComponent(S.branch)}?recursive=1`);cache.tr=t.tree.filter(x=>x.type=='blob');
- $('#tb').innerHTML=`<div class="row"><span class="dim">${cache.tr.length} files on <b>${esc(S.branch)}</b>${t.truncated?' · <span class="warn">GitHub truncated this tree</span>':''}</span><label class="btn"><input type="checkbox" id="ig" checked onchange="mkTree()" style="width:auto"> hide node_modules/.git/dist</label></div><div id="to"></div>`;mkTree()};
-function mkTree(){const ps=cache.tr.map(x=>x.path).filter(p=>!$('#ig').checked||!IGN.test(p));showTx('#to',`${S.repo.name}/  (${S.branch}, ${ps.length} files)\n`+asc(ps),S.repo.name+'-structure.txt')}
-T.push=async()=>{const b=await gh(rp()+'/branches?per_page=100');
- $('#tb').innerHTML=`<div id="gdc"></div><div id="dz" class="dz" ondragover="event.preventDefault();this.classList.add('hot')" ondragleave="this.classList.remove('hot')" ondrop="this.classList.remove('hot');drop(event)"><div class="big">⚡</div><b>Drop files or whole folders here</b><div class="dim" style="margin:6px 0">Everything is pushed as ONE commit — fast and atomic</div><div class="row" style="justify-content:center"><label class="btn">📄 Files<input type="file" multiple hidden onchange="pick(this)"></label><label class="btn">📁 Folder<input type="file" webkitdirectory hidden onchange="pick(this)"></label><button onclick="pasteMode()">✨ Paste AI code</button></div></div>
- <div id="ql" style="margin-top:12px"></div><div class="row"><button onclick="Q=[];qr()">Clear</button><button onclick="if(!Q.length)return toast('Queue empty',1);showTx('#qo',asc(Q.map(x=>x.path)),'structure.txt')">🌳 Extract structure (.txt)</button></div><div id="qo"></div>
- <h3>Push settings</h3><datalist id="bl">${b.map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist>
- <label>Commit message</label><input id="pm" value="Add files via GitPilot"><label>Branch (type a new name to create it from ${esc(S.branch)})</label><input id="pb" list="bl" value="${esc(S.branch)}"><label>Folder prefix in repo (optional)</label><input id="pp" placeholder="e.g. src/app">
- <div class="pbar"><i id="pg"></i></div><div class="row"><button class="pri" onclick="doPush()">🚀 Push to GitHub</button><span id="pt" class="dim"></span></div><div id="undo"></div>`;qr();paintGuard();showUndo()};
-const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
-/* ---------- Safety Guard for pushes ---------- */
-const R2=encodeURIComponent,bytes=async x=>x.file?new Uint8Array(await x.file.arrayBuffer()):new TextEncoder().encode(x.text);
-const guardOn=()=>{try{return localStorage.getItem('gp.guard')!='0'}catch{return true}},setG=v=>{try{localStorage.setItem('gp.guard',v?'1':'0')}catch{}};
-let lastPush=null;
-const SECRET=/(^|\/)(\.env(\.[\w.-]+)?|[\w.-]*\.(pem|key|p12|pfx|keystore)|id_(rsa|dsa|ecdsa|ed25519)(\.pub)?|\.npmrc|\.pypirc|\.netrc|credentials(\.json)?|service-account[\w.-]*\.json)$/i,SAFEX=/\.(example|sample|template|pub)$/i;
-const isSecret=p=>SECRET.test(p)&&!SAFEX.test(p);
-const stamp=()=>new Date().toISOString().slice(0,16).replace(/[-:T]/g,'').replace(/^(\d{8})(\d{4})$/,'$1-$2');
-function paintGuard(){const e=$('#gdc');if(!e)return;const on=guardOn();e.className='card guard '+(on?'on':'off');
- e.innerHTML=`<div class="gi">${on?'🛡️':'⚠️'}</div><div class="g"><b>Safety Guard</b> <span class="tag ${on?'ok':'warn'}">${on?'ON':'OFF'}</span><div class="dim">${on?'Before every push I compare your files with the repo, show what would be replaced, and offer safe choices (new branch, add-only, automatic backup). The last push can be undone.':'Guard is off: files go straight to the branch and files with the same name are replaced without asking.'}</div></div><label class="sw" title="Turn Safety Guard on or off"><input type="checkbox" ${on?'checked':''} onchange="toggleGuard(this)" aria-label="Safety Guard"><i></i></label>`}
-function toggleGuard(el){if(el.checked){setG(1);paintGuard();toast('🛡 Safety Guard is ON');return}
- el.checked=true;confirmD('Turn <b>Safety Guard</b> off? Pushes will go straight to the branch and <b>files with the same name will be overwritten without asking</b>. (The last push can still be undone.)',async()=>{setG(0);paintGuard();toast('Safety Guard is OFF',1)})}
-async function bsha(u){if(!(window.crypto&&crypto.subtle))return null;const h=new TextEncoder().encode('blob '+u.length+'\0'),b=new Uint8Array(h.length+u.length);b.set(h);b.set(u,h.length);return[...new Uint8Array(await crypto.subtle.digest('SHA-1',b))].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function preflight(items,br){
- if(S.repo.archived)throw Error('This repository is archived (read-only). Unarchive it first.');
- if(S.repo.permissions&&S.repo.permissions.push===false)throw Error('Your token has no write access to this repository.');
- for(const x of items)if(!x.p||x.p.startsWith('/')||/(^|\/)\.\.?(\/|$)/.test(x.p)||/(^|\/)\.git(\/|$)/.test(x.p))throw Error('Unsafe file path blocked: '+x.p);
- let head=null,prot=false;const tree=new Map();
- try{head=(await gh(`${rp()}/git/ref/heads/${R2(br)}`)).object.sha}catch(e){if(!/Not found|Conflict|empty/i.test(e.message))throw e}
- if(head){const cm=await gh(`${rp()}/git/commits/${head}`);(await fullTree(rp(),cm.tree.sha)).forEach(e=>e.type=='blob'&&tree.set(e.path,e.sha));
-  try{prot=!!(await gh(`${rp()}/branches/${R2(br)}`)).protected}catch{}}
- const nw=[],rep=[],same=[];
- for(const x of items){const old=tree.get(x.p);if(!old)nw.push(x);else{const s=await bsha(await bytes(x));(s&&s==old)?same.push(x):rep.push(x)}}
- return{head,exists:!!head,prot,nw,rep,same,isDef:br==S.repo.default_branch}}
-function guardDialog(pf,br,sec){return new Promise(res=>{const d=$('#dlg'),rn=pf.rep.length,nn=pf.nw.length,sn='gitpilot/'+stamp();let done=false;
- const fin=v=>{if(done)return;done=true;d.close();res(v)},o=[];
- if(rn){o.push(['new','🌿 Push to a new safe branch','Recommended',`<b>${esc(br)}</b> is not touched at all. Your files go to a fresh branch that you can review on GitHub and merge later.`]);
-  if(nn)o.push(['skip','➕ Add only the new files',`${nn} file${nn>1?'s':''}`,`Skips the ${rn} file${rn>1?'s that already exist':' that already exists'}, so nothing is overwritten on <b>${esc(br)}</b>.`]);
-  o.push(['replace','♻️ Replace the changed files (with backup)','Careful',`A backup branch is created first so you can restore anytime. Then ${rn} file${rn>1?'s':''} on <b>${esc(br)}</b> will be replaced.`])}
- else{o.push(['direct','✅ Add the files to '+br,'Safe: nothing is overwritten','Only new files are added. No existing file is changed.']);o.push(['new','🌿 Use a new branch instead','',`Keeps <b>${esc(br)}</b> untouched until you merge.`])}
- d.innerHTML=`<h3>🛡️ Safety check</h3><p>Pushing <b>${pf.nw.length+rn+pf.same.length}</b> file${pf.nw.length+rn+pf.same.length>1?'s':''} to <b>${esc(br)}</b> in <b>${esc(S.repo.full_name)}</b>.</p>
- <div class="row" style="margin:8px 0"><span class="tag ok">✨ ${nn} new</span><span class="tag ${rn?'warn':''}">✏️ ${rn} would be replaced</span><span class="tag">＝ ${pf.same.length} identical (skipped)</span></div>
- ${(pf.isDef||pf.prot)?`<div class="card warn" style="padding:10px 14px;margin:8px 0">⚠ <b>${esc(br)}</b> is ${pf.isDef&&pf.prot?'the main and a protected':pf.prot?'a protected':'the main'} branch. Pushing straight to it changes what everyone sees.</div>`:''}
- ${rn?`<details style="margin:8px 0"><summary class="dim" style="cursor:pointer">Show the ${rn} file${rn>1?'s':''} that would be replaced</summary><pre style="max-height:150px">${pf.rep.slice(0,60).map(x=>esc(x.p)).join('\n')}${rn>60?'\n… and '+(rn-60)+' more':''}</pre></details>`:''}
- ${sec.length?`<div class="card warn" style="padding:10px 14px;margin:8px 0"><label style="display:flex;gap:10px;align-items:flex-start;margin:0;color:inherit"><input type="checkbox" id="gs" checked><span>🔑 <b>${sec.length} file${sec.length>1?'s look':' looks'} like secrets</b> (passwords, keys): ${esc(sec.slice(0,4).map(x=>x.p).join(', '))}${sec.length>4?'…':''}<br><span class="dim">Leave ticked to NOT upload ${sec.length>1?'them':'it'}. Leaked keys are a common mistake.</span></span></label></div>`:''}
- <label>Name for the safe branch (used if you pick a new branch)</label><input id="gn" value="${esc(sn)}" autocomplete="off">
- ${o.map(([k,t,tag,ds],i)=>`<button class="opt ${i==0?'rec':''}" data-k="${k}"><b>${t}</b> ${tag?`<span class="tag ${k=='replace'?'warn':'ok'}">${tag}</span>`:''}<div class="dim">${ds}</div></button>`).join('')}
- ${rn?`<label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="gu"> I understand “Replace” overwrites ${rn} existing file${rn>1?'s':''}</label>`:''}
- <div class="row" style="justify-content:flex-end;margin-bottom:0"><button id="gx">Cancel, change nothing</button></div>`;
- d.querySelector('#gx').onclick=()=>fin(null);
- d.querySelectorAll('.opt').forEach(b=>b.onclick=async()=>{const k=b.dataset.k,nm=d.querySelector('#gn').value.trim();
-  if(k=='replace'&&!d.querySelector('#gu').checked)return toast('Tick “I understand” first, or pick a safer option',1);
-  if(k=='new'){if(!/^[\w][\w\/.-]*$/.test(nm)||/\.\.|\.lock$|\/$|\/\//.test(nm))return toast('Branch name can use letters, numbers, - _ . /',1);
-   try{await gh(`${rp()}/git/ref/heads/${R2(nm)}`);return toast('A branch named “'+nm+'” already exists. Pick another name.',1)}catch(e){if(!/Not found/i.test(e.message))return toast(e.message,1)}}
-  fin({mode:k,branch:nm,skipSecrets:!!(d.querySelector('#gs')?.checked)})});
- d.addEventListener('close',()=>fin(null),{once:true});d.showModal()})}
-async function doPush(){if(!Q.length)return toast('Nothing queued',1);const m=$('#pm').value||'Add files via GitPilot',br=$('#pb').value.trim()||S.branch,pre=$('#pp').value.trim().replace(/^\/|\/$/g,''),set=(n,t)=>{$('#pg').style.width=n+'%';$('#pt').textContent=t};
- if(window._pushing)return toast('A push is already running');window._pushing=true;
- try{let extra=0,items=Q.map(x=>({...x,p:(pre?pre+'/':'')+x.path})),base,mk=0,target=br,backup=null,guarded=guardOn();
-  if(/\s|[~^:?*\[\\]|\.\.|\/$|^\/|\.lock$/.test(br))throw Error('Invalid branch name');
-  if(guarded){set(4,'🛡 Safety check…');const pf=await preflight(items,br);
-   if(pf.exists&&!pf.nw.length&&!pf.rep.length){set(0,'');toast('Nothing to push: every file is already identical in the repo ✅');return}
-   const sec=items.filter(x=>isSecret(x.p)),need=pf.rep.length||sec.length||(pf.exists&&(pf.isDef||pf.prot));
-   if(need){const ch=await guardDialog(pf,br,sec);if(!ch){set(0,'');toast('Push cancelled. Nothing was changed.');return}
-    if(ch.skipSecrets)items=items.filter(x=>!isSecret(x.p));
-    if(ch.mode=='skip')items=items.filter(x=>pf.nw.includes(x));
-    if(ch.mode=='new'){target=ch.branch;base=pf.head;mk=1}
-    if(ch.mode=='replace')backup='backup/'+br.replace(/\//g,'-')+'-'+stamp()}
-   items=items.filter(x=>!pf.same.includes(x));
-   if(!items.length){set(0,'');toast('Nothing left to push after the safety filters.');return}
-   if(!mk&&pf.exists)base=pf.head}
-  if(!base){try{base=(await gh(`${rp()}/git/ref/heads/${R2(target)}`)).object.sha}catch(e){
-    if(target!=S.branch){base=(await gh(`${rp()}/git/ref/heads/${R2(S.branch)}`)).object.sha;mk=1}
-    else{const f=items.shift();const r0=await gh(`${rp()}/contents/${f.p}`,{method:'PUT',body:{message:m,content:b64(await bytes(f)),branch:target}});base=(await gh(`${rp()}/git/ref/heads/${R2(target)}`)).object.sha;extra=1}}}
-  if(backup){set(8,'Creating backup branch…');await gh(rp()+'/git/refs',{method:'POST',body:{ref:'refs/heads/'+backup,sha:base}})}
-  const before=base,tree=[];let i=0,d=0,total=items.length;
-  await Promise.all(Array.from({length:6},async()=>{while(i<items.length){const x=items[i++],r=await gh(rp()+'/git/blobs',{method:'POST',body:{content:b64(await bytes(x)),encoding:'base64'}});tree.push({path:x.p,mode:'100644',type:'blob',sha:r.sha});set(10+(++d/total)*80,`Uploading ${d}/${total}`)}}));
-  let after=base;
-  if(tree.length){set(92,'Building tree…');const bt=(await gh(`${rp()}/git/commits/${base}`)).tree.sha,t=await gh(rp()+'/git/trees',{method:'POST',body:{base_tree:bt,tree}});
-   set(96,'Committing…');const c=await gh(rp()+'/git/commits',{method:'POST',body:{message:m,tree:t.sha,parents:[base]}});after=c.sha;
-   if(mk)await gh(rp()+'/git/refs',{method:'POST',body:{ref:'refs/heads/'+target,sha:c.sha}});else await gh(`${rp()}/git/refs/heads/${R2(target)}`,{method:'PATCH',body:{sha:c.sha}})}
-  const n=total+extra;
-  lastPush=tree.length&&!extra?{repo:S.repo.full_name,branch:target,before:mk?null:before,after,created:!!mk,backup,def:S.repo.default_branch}:lastPush;
-  set(100,'✅ Pushed '+n+' file'+(n>1?'s':'')+' to '+target);toast('Pushed '+n+' file'+(n>1?'s':'')+' to '+target+' in one commit'+(backup?' (backup: '+backup+')':''));Q=[];qr();showUndo()}
- catch(e){set(0,'');toast(e.message,1)}finally{window._pushing=false}}
-function showUndo(){const e=$('#undo'),u=lastPush;if(!e)return;if(!u||u.repo!=S.repo.full_name){e.innerHTML='';return}
- e.innerHTML=`<div class="card" style="margin-top:12px"><b>Last push</b> → <code>${esc(u.branch)}</code> <span class="dim">${u.after.slice(0,7)}</span>${u.backup?`<div class="dim">🗄 Backup branch: <code>${esc(u.backup)}</code></div>`:''}<div class="row" style="margin-bottom:0">${u.created?`<a class="btn" target="_blank" rel="noopener" href="https://github.com/${u.repo}/compare/${encodeURIComponent(u.def)}...${u.branch.split('/').map(encodeURIComponent).join('/')}?expand=1">🔀 Open pull request on GitHub</a>`:''}<button class="dan" onclick="undoPush()">↩ Undo this push</button></div></div>`}
-function undoPush(){const u=lastPush;if(!u)return;confirmD(u.created?`Undo: delete the branch <b>${esc(u.branch)}</b> that this push created? Your main branch is not affected.`:`Undo: move <b>${esc(u.branch)}</b> back to how it was before your push? The pushed files disappear from the branch (they stay in GitHub's history).`,async()=>{
- const rf='/repos/'+u.repo,cur=(await gh(`${rf}/git/ref/heads/${R2(u.branch)}`)).object.sha;
- if(cur!=u.after)throw Error('Someone pushed to this branch after you, so undo is not safe. Nothing was changed.');
- if(u.created)await gh(`${rf}/git/refs/heads/${R2(u.branch)}`,{method:'DELETE'});else await gh(`${rf}/git/refs/heads/${R2(u.branch)}`,{method:'PATCH',body:{sha:u.before,force:true}});
- lastPush=null;showUndo();toast('↩ Undone')})}
-/* ---------- ZIP download: built in the browser (the zipball endpoint redirects to codeload.github.com, which blocks CORS fetches) ---------- */
-const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
-const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
-const ub=s=>{const b=atob(s.replace(/\s/g,'')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
-function makeZip(files){const te=new TextEncoder(),parts=[],cen=[],n=new Date(),
-  dt=(n.getHours()<<11)|(n.getMinutes()<<5)|(n.getSeconds()>>1),dd=((n.getFullYear()-1980)<<9)|((n.getMonth()+1)<<5)|n.getDate();let off=0,cs=0;
- for(const f of files){const nm=te.encode(f.name),crc=crc32(f.data),sz=f.data.length;
-  const l=new DataView(new ArrayBuffer(30));l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x0800,true);l.setUint16(8,0,true);l.setUint16(10,dt,true);l.setUint16(12,dd,true);l.setUint32(14,crc,true);l.setUint32(18,sz,true);l.setUint32(22,sz,true);l.setUint16(26,nm.length,true);l.setUint16(28,0,true);
-  const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,dt,true);c.setUint16(14,dd,true);c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
-  parts.push(l.buffer,nm,f.data);cen.push(c.buffer,nm);off+=30+nm.length+sz;cs+=46+nm.length}
- const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
- return new Blob([...parts,...cen,e.buffer],{type:'application/zip'})}
-async function fullTree(api,sha){const t=await gh(`${api}/git/trees/${sha}?recursive=1`);if(!t.truncated)return t.tree;
- const out=[],rec=async(s,pre)=>{const n=await gh(`${api}/git/trees/${s}`);for(const e of n.tree){if(e.type=='tree')await rec(e.sha,pre+e.path+'/');else out.push({...e,path:pre+e.path})}};await rec(sha,'');return out}
-let zipBusy=false;
-async function zipRepo(){if(zipBusy)return toast('A download is already running');zipBusy=true;
- const rn=S.repo.name,br=S.branch,api='/repos/'+S.repo.full_name,pt=document.createElement('div');pt.textContent='Preparing '+rn+'.zip…';$('#toast').append(pt);
- try{const ref=await gh(`${api}/git/ref/heads/${br.split('/').map(encodeURIComponent).join('/')}`),cm=await gh(`${api}/git/commits/${ref.object.sha}`),all=await fullTree(api,cm.tree.sha),
-   blobs=all.filter(x=>x.type=='blob'),skipped=all.filter(x=>x.type=='commit').length;
-  if(!blobs.length)throw Error('This branch has no files to download');
-  if(blobs.length>60000)throw Error('Too many files ('+blobs.length+') to zip in the browser. Use git clone instead.');
-  const total=blobs.reduce((a,x)=>a+(x.size||0),0);
-  if(total>700*1048576)throw Error('Repository is about '+Math.round(total/1048576)+' MB — too large to zip in the browser. Use git clone or Code → Download ZIP on GitHub.');
-  const root=`${rn}-${br.replace(/[\/\\]/g,'-')}/`,files=[];let i=0,d=0,fail=false;
-  await Promise.all(Array.from({length:6},async()=>{while(i<blobs.length&&!fail){const x=blobs[i++];try{const b=await gh(`${api}/git/blobs/${x.sha}`);
-    files.push({name:root+x.path,data:b.encoding=='base64'?ub(b.content):new TextEncoder().encode(b.content)});pt.textContent=`Fetching files ${++d}/${blobs.length}…`}catch(e){fail=true;throw e}}}));
-  pt.textContent='Compressing…';files.sort((a,b)=>a.name<b.name?-1:1);
-  const blob=makeZip(files),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${rn}-${br.replace(/[\/\\]/g,'-')}.zip`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-  toast('Downloaded '+a.download+' ('+(blob.size/1048576).toFixed(1)+' MB, '+files.length+' files'+(skipped?', '+skipped+' submodule(s) skipped':'')+')')}
- catch(e){toast('Zip failed: '+e.message,1)}finally{pt.remove();zipBusy=false}}
-const EX={
-'List repos by stars':"const r=await gp.gh('/user/repos?per_page=100');\nr.sort((a,b)=>b.stargazers_count-a.stargazers_count).forEach(x=>gp.log(x.stargazers_count+'★',x.full_name));",
-'Structure of current repo':"const r=gp.repo||prompt('owner/repo');\nconst d=(await gp.gh('/repos/'+r)).default_branch;\ngp.log(await gp.tree(r,d));",
-'Create + push files (1 commit)':"const r=gp.repo;if(!r)throw Error('Open a repo first');\nconst d=(await gp.gh('/repos/'+r)).default_branch;\nawait gp.commit(r,d,[{path:'notes/hello.txt',text:'Hello'},{path:'docs/a.md',text:'# A'}],'Add files via script');\ngp.log('Committed');",
-'Close issues idle 90+ days':"const r=gp.repo;if(!r)throw Error('Open a repo first');\nconst i=(await gp.gh('/repos/'+r+'/issues?state=open&per_page=100')).filter(x=>!x.pull_request&&Date.now()-new Date(x.updated_at)>90*864e5);\ngp.log(i.length+' stale issues');\nif(i.length&&await gp.confirm('Close '+i.length+' issues?'))for(const x of i){await gp.gh(x.url,{method:'PATCH',body:{state:'closed'}});gp.log('closed #'+x.number)}"};
-let stopF=false;
-function auto(){cache.sc??='// Runs in your browser with your token. Use the gp object (see reference below).\nconst r=await gp.gh(\'/user/repos?per_page=100\');\ngp.log(r.length+\' repos\');';
- main(`<h2>⚡ Automate</h2><div class="card warn">Scripts run with your token's full access. Only run code you wrote or trust.</div><div class="row"><select id="ex" onchange="if(EX[this.value]){$('#sc').value=cache.sc=EX[this.value]}"><option value="">Examples…</option>${Object.keys(EX).map(k=>`<option>${k}</option>`).join('')}</select><label class="btn">Open .js<input type="file" accept=".js,.txt" hidden onchange="this.files[0].text().then(t=>$('#sc').value=cache.sc=t)"></label><button onclick="showTx('#lg2',$('#sc').value,'script.js')">Save .js</button></div>
- <textarea id="sc" spellcheck="false" oninput="cache.sc=this.value" onkeydown="if(event.ctrlKey&&event.key=='Enter')runS()">${esc(cache.sc)}</textarea>
- <div class="row"><button class="pri" onclick="runS()">▶ Run</button><button onclick="stopF=true">■ Stop</button><button onclick="$('#lg').textContent=''">Clear log</button><span class="dim">Ctrl+Enter runs · top-level await works${S.repo?' · current repo: '+esc(S.repo.full_name):''}</span></div>
- <div id="lg2"></div><pre id="lg" style="min-height:120px"></pre>
- <div class="card dim"><b>gp API</b> — <code>gp.gh(path,{method,body})</code> GitHub REST call · <code>gp.user</code> · <code>gp.repo</code> current repo · <code>gp.read(repo,path,branch?)</code> · <code>gp.write(repo,path,text,msg,branch?)</code> · <code>gp.commit(repo,branch,[{path,text}],msg)</code> multi-file single commit · <code>gp.tree(repo,branch)</code> structure text · <code>gp.log(...)</code> · <code>gp.sleep(ms)</code> · <code>gp.confirm(msg)</code></div>`)}
-async function runS(){stopF=false;const L=$('#lg');L.textContent='';
- const log=(...a)=>{L.textContent+=a.map(x=>typeof x=='string'?x:JSON.stringify(x,null,1)).join(' ')+'\n';L.scrollTop=1e9},call=(p,o)=>{if(stopF)throw Error('Stopped');return gh(p,o)};
- const gp={gh:call,user:S.user,repo:S.repo?.full_name||null,log,sleep:ms=>new Promise(r=>setTimeout(r,ms)),confirm:async m=>confirm(m),
-  read:async(r,p,b)=>dec((await call(`/repos/${r}/contents/${p}${b?'?ref='+b:''}`)).content),
-  write:async(r,p,t,m,b)=>{let sha;try{sha=(await call(`/repos/${r}/contents/${p}${b?'?ref='+b:''}`)).sha}catch{}return call(`/repos/${r}/contents/${p}`,{method:'PUT',body:{message:m||'Update '+p,content:enc(t),sha,branch:b}})},
-  commit:async(r,br,files,msg)=>{const rf='/repos/'+r,base=(await call(`${rf}/git/ref/heads/${br}`)).object.sha,bt=(await call(`${rf}/git/commits/${base}`)).tree.sha,tree=[];
-   for(const f of files){const b=await call(rf+'/git/blobs',{method:'POST',body:{content:enc(f.text),encoding:'base64'}});tree.push({path:f.path,mode:'100644',type:'blob',sha:b.sha})}
-   const t=await call(rf+'/git/trees',{method:'POST',body:{base_tree:bt,tree}}),c=await call(rf+'/git/commits',{method:'POST',body:{message:msg,tree:t.sha,parents:[base]}});await call(`${rf}/git/refs/heads/${br}`,{method:'PATCH',body:{sha:c.sha}});return c.sha},
-  tree:async(r,br)=>asc((await call(`/repos/${r}/git/trees/${br}?recursive=1`)).tree.filter(x=>x.type=='blob').map(x=>x.path))};
- try{await new(Object.getPrototypeOf(async function(){}).constructor)('gp',$('#sc').value)(gp);log('✔ finished')}catch(e){log('✖ '+e.message)}}
-const nav=i=>{const f=cache.f[i];S.path=f.path;T.files().catch(e=>toast(e.message,1))};
-function openFile(f){
-  if(f.encoding!='base64'||f.size>1e6)return $('#tb').innerHTML=`<div class="card">File too large or not loadable in browser. <a href="${f.html_url}" target="_blank" rel="noopener">Open on GitHub</a></div><button onclick="S.path=S.path.split('/').slice(0,-1).join('/');T.files()">← Back</button>`;
-  let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(f.content.replace(/\n/g,'')),c=>c.charCodeAt(0)))}catch{return $('#tb').innerHTML=`<div class="card">Binary file. <a href="${f.download_url}" target="_blank" rel="noopener">Download</a></div><button onclick="S.path=S.path.split('/').slice(0,-1).join('/');T.files()">← Back</button>`}
-  cache.sha=f.sha;cache.orig=t;
-  $('#tb').innerHTML=`<div class="row"><button onclick="S.path=S.path.split('/').slice(0,-1).join('/');T.files()">← Back</button><b>${esc(f.path)}</b><span id="dirty" class="warn"></span><span class="sp" style="flex:1"></span><button onclick="navigator.clipboard.writeText($('#ed').value);toast('Copied')">Copy</button><button onclick="dl()">Download</button></div><textarea id="ed" spellcheck="false" oninput="$('#dirty').textContent=this.value!=cache.orig?'● unsaved':''">${esc(t)}</textarea><div class="row"><input id="cm" value="Update ${esc(f.name)}"><button class="pri" onclick="save('${esc(f.path)}')">Commit to ${esc(S.branch)}</button><button class="dan" onclick="delFile('${esc(f.path)}')">Delete</button></div>`}
-const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#ed').value]));a.download=S.path.split('/').pop();a.click()};
-async function save(p){try{if($('#ed').value==cache.orig)return toast('No changes');
-  const r=await gh(`${rp()}/contents/${p}`,{method:'PUT',body:{message:$('#cm').value||'Update '+p,content:enc($('#ed').value),sha:cache.sha,branch:S.branch}});cache.sha=r.content.sha;cache.orig=$('#ed').value;$('#dirty').textContent='';toast('Committed '+r.commit.sha.slice(0,7))}catch(e){toast(e.message,1)}}
-function delFile(p){confirmD(`Delete <b>${esc(p)}</b> from <b>${esc(S.branch)}</b>? This creates a commit.`,async()=>{await gh(`${rp()}/contents/${p}`,{method:'DELETE',body:{message:'Delete '+p,sha:cache.sha,branch:S.branch}});toast('Deleted');S.path=p.split('/').slice(0,-1).join('/');T.files()})}
-function newFile(){form('New file on '+S.branch,[{l:'Path',n:'p',v:S.path?S.path+'/':''},{l:'Contents',n:'c',t:'area'},{l:'Commit message',n:'m',v:'Add file'}],async v=>{
-  if(!v.p||v.p.startsWith('/')||v.p.endsWith('/')||v.p.includes('..'))throw Error('Invalid path');
-  await gh(`${rp()}/contents/${v.p}`,{method:'PUT',body:{message:v.m,content:enc(v.c),branch:S.branch}});toast('Created');S.path=v.p.split('/').slice(0,-1).join('/');T.files()})}
-function newBranch(){form('New branch',[{l:'Source branch',n:'s',t:'select',o:cache.br.map(b=>b.name),v:S.repo.default_branch},{l:'New name',n:'n'}],async v=>{
-  if(!v.n||/[\s~^:?*\[\\]|\.\.|\/$|\.lock$/.test(v.n))throw Error('Invalid branch name');
-  const sha=cache.br.find(b=>b.name==v.s).commit.sha;await gh(rp()+'/git/refs',{method:'POST',body:{ref:'refs/heads/'+v.n,sha}});toast('Created '+v.n);T.branches()})}
-function delBranch(i){const b=cache.br[i];if(b.name==S.repo.default_branch)return toast('Cannot delete the default branch',1);if(b.protected)return toast('Branch is protected; remove protection in GitHub settings first',1);
-  confirmD(`Delete branch <b>${esc(b.name)}</b>?`,async()=>{await gh(`${rp()}/git/refs/heads/${b.name}`,{method:'DELETE'});toast('Deleted');T.branches()})}
-async function cmp(b){try{const c=await gh(`${rp()}/compare/${encodeURIComponent(S.repo.default_branch)}...${encodeURIComponent(b)}`);$('#cmp').innerHTML=`<h3>${esc(b)} vs ${esc(S.repo.default_branch)}</h3><div class="card">${c.ahead_by} ahead · ${c.behind_by} behind · ${c.files.length} files changed</div>${files(c.files)}`}catch(e){toast(e.message,1)}}
-const files=f=>(f||[]).map(x=>`<h3>${esc(x.filename)} <span class="tag">${x.status}</span> <span class="add">+${x.additions}</span> <span class="del">-${x.deletions}</span></h3>${x.patch?`<pre>${x.patch.split('\n').map(l=>`<div class="${l[0]=='+'?'add':l[0]=='-'?'del':''}">${esc(l)}</div>`).join('')}</pre>`:'<div class="dim">No text diff available</div>'}`).join('');
-async function commit(sha){try{const c=await gh(`${rp()}/commits/${sha}`);$('#cd').innerHTML=`<h3>${esc(c.commit.message)}</h3><div class="dim">${esc(c.commit.author.name)} · ${c.sha} · +${c.stats.additions} −${c.stats.deletions} · parents: ${c.parents.map(p=>p.sha.slice(0,7)).join(', ')||'none'} <a href="${c.html_url}" target="_blank" rel="noopener">GitHub ↗</a></div>${files(c.files)}`;$('#cd').scrollIntoView()}catch(e){toast(e.message,1)}}
-function newIssue(){form('New issue',[{l:'Title',n:'t'},{l:'Description (Markdown)',n:'b',t:'area'},{l:'Labels (comma separated)',n:'l'},{l:'Assignees (comma separated)',n:'a'}],async v=>{
-  if(!v.t)throw Error('Title required');const i=await gh(rp()+'/issues',{method:'POST',body:{title:v.t,body:v.b,labels:v.l?v.l.split(',').map(s=>s.trim()):[],assignees:v.a?v.a.split(',').map(s=>s.trim()):[]}});toast('Created #'+i.number);T.issues()})}
-async function issue(k){const i=cache.i[k];try{const c=await gh(i.comments_url);cache.ci=i;$('#id').innerHTML=`<h3>#${i.number} ${esc(i.title)} <a href="${i.html_url}" target="_blank" rel="noopener">↗</a></h3><div class="card"><pre style="white-space:pre-wrap;max-height:none">${esc(i.body||'(no description)')}</pre></div>${c.map(x=>`<div class="card" style="margin-top:8px"><div class="dim">${esc(x.user.login)} · ${ago(x.created_at)}</div>${esc(x.body)}</div>`).join('')}<textarea id="cb" style="min-height:80px;margin-top:8px" placeholder="Comment"></textarea><div class="row"><button class="pri" onclick="cmt()">Comment</button><button onclick="ist('${i.state=='open'?'closed':'open'}')">${i.state=='open'?'Close':'Reopen'}</button><button onclick="edIssue()">Edit</button></div>`;$('#id').scrollIntoView()}catch(e){toast(e.message,1)}}
-async function cmt(){try{await gh(cache.ci.comments_url,{method:'POST',body:{body:$('#cb').value}});toast('Commented');issue(cache.i.indexOf(cache.ci))}catch(e){toast(e.message,1)}}
-async function ist(s){try{await gh(cache.ci.url,{method:'PATCH',body:{state:s}});toast('Issue '+s);T.issues()}catch(e){toast(e.message,1)}}
-function edIssue(){const i=cache.ci;form('Edit issue',[{l:'Title',n:'t',v:i.title},{l:'Body',n:'b',t:'area',v:i.body}],async v=>{await gh(i.url,{method:'PATCH',body:{title:v.t,body:v.b}});toast('Saved');T.issues()},'Save')}
-function newPR(){const o=cache.br?.map(b=>b.name)||[S.repo.default_branch];form('New pull request',[{l:'Head branch',n:'h',t:'select',o,v:S.branch},{l:'Base branch',n:'b',t:'select',o,v:S.repo.default_branch},{l:'Title',n:'t'},{l:'Description',n:'d',t:'area'}],async v=>{const p=await gh(rp()+'/pulls',{method:'POST',body:{head:v.h,base:v.b,title:v.t,body:v.d}});toast('Opened #'+p.number);T.pulls()})}
-async function pr(k){try{const p=await gh(cache.p[k].url),f=await gh(p.url+'/files?per_page=50');cache.cp=p;
-  $('#pd').innerHTML=`<h3>#${p.number} ${esc(p.title)} <a href="${p.html_url}" target="_blank" rel="noopener">↗</a></h3><div class="card dim">${esc(p.head.ref)} → ${esc(p.base.ref)} · ${p.commits} commits · ${p.changed_files} files · mergeable: <b>${p.mergeable===null?'GitHub still computing':p.mergeable}</b> (${p.mergeable_state})</div><div class="card" style="margin-top:8px">${esc(p.body||'')}</div>${p.state=='open'?`<div class="row"><select id="mm"><option>merge</option><option>squash</option><option>rebase</option></select><button class="pri" onclick="mergePR()">Merge…</button><button class="dan" onclick="prs('closed')">Close</button></div>`:`<div class="row"><button onclick="prs('open')">Reopen</button></div>`}${files(f)}`;$('#pd').scrollIntoView()}catch(e){toast(e.message,1)}}
-function mergePR(){const p=cache.cp,m=$('#mm').value;confirmD(`Merge #${p.number} into <b>${esc(p.base.ref)}</b> via <b>${m}</b>? State: ${p.mergeable_state}. Branch protection and reviews are enforced by GitHub.`,async()=>{const r=await gh(p.url+'/merge',{method:'PUT',body:{merge_method:m}});toast(r.message);T.pulls()})}
-async function prs(s){try{await gh(cache.cp.url,{method:'PATCH',body:{state:s}});toast('PR '+s);T.pulls()}catch(e){toast(e.message,1)}}
-async function wf(k,a){try{await gh(`${rp()}/actions/runs/${cache.w[k].id}/${a}`,{method:'POST'});toast(a+' requested');setTimeout(T.actions,1500)}catch(e){toast(e.message,1)}}
-function newRel(){form('New release',[{l:'Tag',n:'t'},{l:'Title',n:'n'},{l:'Notes (Markdown)',n:'b',t:'area'},{l:'Draft',n:'d',t:'check'},{l:'Prerelease',n:'p',t:'check'},{l:'Auto-generate notes via GitHub',n:'g',t:'check'}],async v=>{
-  if(!v.t)throw Error('Tag required');const r=await gh(rp()+'/releases',{method:'POST',body:{tag_name:v.t,name:v.n||v.t,body:v.b,draft:v.d,prerelease:v.p,generate_release_notes:v.g,target_commitish:S.branch}});toast('Release created');T.releases()})}
-function delRel(k){const r=cache.r[k];confirmD(`Delete release <b>${esc(r.tag_name)}</b>? The git tag stays.`,async()=>{await gh(`${rp()}/releases/${r.id}`,{method:'DELETE'});toast('Deleted');T.releases()})}
-async function notes(){try{const n=await gh('/notifications?per_page=40');cache.n=n;main(`<h2>Notifications</h2><div class="row"><button onclick="markAll()">Mark all read</button></div><div class="list">${n.map((x,k)=>`<div class="item"><div class="g"><b>${esc(x.subject.title)}</b><div class="dim">${esc(x.repository.full_name)} · ${x.subject.type} · ${x.reason} · ${ago(x.updated_at)}</div></div>${x.unread?'<span class="tag ok">unread</span>':''}<button onclick="rd(${k})">Read</button></div>`).join('')||'<div class="item dim">Nothing here (needs notifications scope on classic tokens; fine-grained tokens cannot read notifications)</div>'}</div>`)}catch(e){err(e)}}
-async function rd(k){try{await gh('/notifications/threads/'+cache.n[k].id,{method:'PATCH'});notes()}catch(e){toast(e.message,1)}}
-async function markAll(){try{await gh('/notifications',{method:'PUT',body:{}});notes()}catch(e){toast(e.message,1)}}
-/* ---------- Boot: restore saved profiles, auto-connect to the last active one ---------- */
-pload();
-(async()=>{const p=P.list.find(x=>x.id==P.active);if(!p)return connect();try{await login(p)}catch(e){toast(p.name+': '+e.message,1);connect()}})();
-</script></body></html>
+
+<!-- Scripts: order matters, boot.js stays last -->
+<script src="app/js/core/state.js"></script>
+<script src="app/js/ui/toast.js"></script>
+<script src="app/js/core/api.js"></script>
+<script src="app/js/ui/dialog.js"></script>
+<script src="app/js/ui/shell.js"></script>
+<script src="app/js/ui/theme.js"></script>
+<script src="app/js/features/profiles.js"></script>
+<script src="app/js/core/router.js"></script>
+<script src="app/js/features/dashboard.js"></script>
+<script src="app/js/features/repos/list.js"></script>
+<script src="app/js/features/repos/tabs.js"></script>
+<script src="app/js/features/push/queue.js"></script>
+<script src="app/js/features/repos/tree.js"></script>
+<script src="app/js/features/push/tab.js"></script>
+<script src="app/js/features/push/safety-guard.js"></script>
+<script src="app/js/features/push/push.js"></script>
+<script src="app/js/features/zip.js"></script>
+<script src="app/js/features/automate.js"></script>
+<script src="app/js/features/repos/files.js"></script>
+<script src="app/js/features/repos/branches-commits.js"></script>
+<script src="app/js/features/repos/issues.js"></script>
+<script src="app/js/features/repos/pulls.js"></script>
+<script src="app/js/features/repos/actions.js"></script>
+<script src="app/js/features/repos/releases.js"></script>
+<script src="app/js/features/notifications.js"></script>
+<script src="app/js/boot.js"></script>
+</body></html>

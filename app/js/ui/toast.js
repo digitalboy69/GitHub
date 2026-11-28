@@ -1,0 +1,1 @@
+function toast(m,e){const d=document.createElement('div');d.textContent=m;if(e)d.style.borderLeftColor='var(--bad)';$('#toast').append(d);if($('#dlg').open){const t=$('#toast');try{t.hidePopover()}catch{}try{t.showPopover()}catch{}}setTimeout(()=>d.remove(),5000)}
