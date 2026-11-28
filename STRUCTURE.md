@@ -54,3 +54,4 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/assets/favicon.svg` — split from index.html
 - `app/css/aurora.css` — visual theme and animations
 - `app/js/ui/motion.js` — glow, ripple and counting effects
+- `app/css/pages/automate.css` — Automate editor and log styles
