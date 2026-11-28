@@ -1,0 +1,10 @@
+.wf-ok{--c:var(--ok)}.wf-bad{--c:var(--bad)}.wf-run{--c:var(--warn)}.wf-off{--c:var(--tx2)}
+.wf-ico{display:inline-block;color:var(--c)}.wf-ico.wf-run{animation:wf-spin 1.4s linear infinite}
+@keyframes wf-spin{to{transform:rotate(360deg)}}
+.wf-num{font-size:24px;font-weight:750}
+.wf-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.wf-actions select{flex:1;min-width:180px}
+.wf-actions .wf-sel{background:var(--g);color:#fff;border-color:transparent}
+.card.wf-card{margin-top:12px;padding:14px;border-left:4px solid var(--c,var(--bd))}.wf-card b{overflow-wrap:anywhere}
+.wf-job{margin:10px 0;padding:10px;border:1px solid var(--bd);border-radius:12px}
+.wf-step{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;padding:5px 0;font-size:12.5px}
+.wf-note{white-space:pre-wrap;color:var(--bad)}
