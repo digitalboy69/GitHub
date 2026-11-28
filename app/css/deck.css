@@ -1,0 +1,33 @@
+/* Flight deck: floating dock, hero, repo cards */
+#dk-dock{display:none}
+.dk-hero{position:relative;overflow:hidden;padding:20px;border-radius:28px;color:#fff;background:linear-gradient(135deg,#4527b8,#2459c9 55%,#0f766e);box-shadow:0 24px 50px -26px #4F8CFF}
+.dk-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:210px;height:210px;border-radius:50%;pointer-events:none;background:conic-gradient(#ffffff40,transparent 28%),repeating-radial-gradient(circle,transparent 0 30px,#ffffff26 31px 32px);animation:dk-sweep 9s linear infinite}
+.dk-hero>*{position:relative;z-index:1}
+.dk-av{width:52px;height:52px;border-radius:18px;border:2px solid #ffffff8c;margin-bottom:12px}
+#main .dk-hero h2{margin:0;font-size:25px;overflow-wrap:anywhere}#main .dk-hero h2::after{display:none}
+.dk-hero .dim{color:#ffffffc7}
+.dk-hero .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 0}
+.dk-hero .row button{height:100%;min-height:58px;padding:8px 4px;white-space:normal;justify-content:center;text-align:center;font-size:12.5px;line-height:1.3;color:#fff;background:#ffffff1f;border:1px solid #ffffff33;border-radius:18px;animation:none;backdrop-filter:blur(8px)}
+.dk-hero .row .pri{background:#fff;color:#24146b;text-shadow:none}
+.list.dk-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;background:none;border:0;box-shadow:none;backdrop-filter:none;overflow:visible}
+.list .item.dk-repo{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:start;padding:14px;border:1px solid var(--bd);border-radius:20px;background-color:var(--card);transition:transform .25s var(--ease),border-color .25s}
+.list .item.dk-repo:hover{padding-left:14px;border-color:var(--lc)}.list .item.dk-repo:active{transform:scale(.975)}
+.dk-tile{grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:15px;font:700 19px "Space Grotesk",var(--sans);text-transform:uppercase;color:var(--tx);background:color-mix(in srgb,var(--lc) 26%,transparent);box-shadow:inset 0 -3px 0 var(--lc)}
+.dk-repo .g{min-width:0;overflow-wrap:anywhere}.dk-repo>.dim{grid-column:2;text-align:left;white-space:normal}
+.tabs{position:sticky;top:68px;z-index:8;backdrop-filter:blur(18px);scroll-behavior:smooth}
+@media(max-width:860px){
+#menu,header .av{display:none}
+header .sp{order:-1}
+#main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+#dk-dock.on{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:15;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:460px;margin:auto;padding:6px;border-radius:26px;border:1px solid var(--bd);background:color-mix(in srgb,var(--elev) 82%,transparent);backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 18px 40px -12px #000a;animation:dk-up .6s var(--spring)}
+#dk-dock i{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:20px;background:linear-gradient(135deg,#7C5CFC,#4F8CFF);transition:transform .45s var(--spring)}
+#dk-dock button{z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;padding:7px 0;border:0;background:none;box-shadow:none;color:var(--tx2);font-size:10.5px}
+#dk-dock button.sel{color:#fff}
+#dk-dock svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+dialog[open]{margin:auto auto 0;width:100%;max-width:100%;border-radius:28px 28px 0 0;animation:dk-up .45s var(--ease)}
+aside{border-radius:0 28px 28px 0}}
+@keyframes dk-sweep{to{transform:rotate(360deg)}}
+@keyframes dk-up{from{opacity:0;transform:translateY(40px)}}
+@media(prefers-reduced-motion:reduce){.dk-hero::after,#dk-dock,dialog[open]{animation:none!important}#dk-dock i{transition:none}}
+@media(max-width:860px){#main .row:has(>#q){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#main .row:has(>#q)>*{width:100%;min-width:0}#q{grid-column:1/-1}}

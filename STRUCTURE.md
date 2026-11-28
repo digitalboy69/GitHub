@@ -58,3 +58,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/pages/actions.css` — Actions tab styles
 - `app/js/features/clone.js` — clone a public repo from its URL
 - `app/assets/banner.svg` — README banner
+- `app/css/deck.css` — dock, dashboard hero and repo card styles
+- `app/js/ui/deck.js` — builds the dock, hero and repo cards
