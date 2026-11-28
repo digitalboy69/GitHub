@@ -9,7 +9,7 @@ dock.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k=
 document.body.append(dock);
 let queued=false,lastTab='';
 function paint(){queued=false;const inside=!!$('#sb');dock.classList.toggle('on',inside);if(!inside)return;
- const view=S.repo?'repos':S.view,at=items.findIndex(x=>x[0]==view),pill=dock.querySelector('i');
+ const view=S.repo&&S.view!='auto'?'repos':S.view,at=items.findIndex(x=>x[0]==view),pill=dock.querySelector('i');
  pill.style.opacity=at<0?0:1;if(at>=0)pill.style.transform=`translateX(${at*100}%)`;
  dock.querySelectorAll('button').forEach(b=>{const on=b.dataset.k==view;b.classList.toggle('sel',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
  const h=$('#main>h2');

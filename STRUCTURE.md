@@ -61,3 +61,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/deck.css` — dock, dashboard hero and repo card styles
 - `app/js/ui/deck.js` — builds the dock, hero and repo cards
 - `.github/workflows/apply-patch.yml` — applies patch files from patches/ and deploys
+- `app/js/features/library.js` — saved scripts and target repo picker
+- `app/css/pages/library.css` — saved script styles

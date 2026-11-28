@@ -1,5 +1,5 @@
 /* ---------- Actions tab: run, watch and manage workflows ---------- */
-document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'app/css/pages/actions.css?v=1'}));
+document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'app/css/pages/actions.css?v=2'}));
 let WF={},wfTimer=0;
 const wfState=x=>x.status!='completed'?'run':x.conclusion=='success'?'ok':['failure','timed_out','startup_failure'].includes(x.conclusion)?'bad':'off';
 const wfIco=x=>{const s=wfState(x);return `<b class="wf-ico wf-${s}">${{ok:'✔',bad:'✖',run:'◌',off:'⊘'}[s]}</b>`};

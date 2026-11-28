@@ -8,3 +8,9 @@
 .wf-job{margin:10px 0;padding:10px;border:1px solid var(--bd);border-radius:12px}
 .wf-step{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;padding:5px 0;font-size:12.5px}
 .wf-note{white-space:pre-wrap;color:var(--bad)}
+/* keep long names, branches and errors inside the screen */
+#tb,.wf-card,.wf-job,#tb .grid>*{min-width:0;max-width:100%}
+.wf-card,.wf-card .dim,.wf-card summary,.wf-card p,.wf-step span,.wf-note{overflow-wrap:anywhere;word-break:break-word}
+.wf-card button{overflow-wrap:normal;word-break:normal}
+.wf-note{white-space:pre-wrap;overflow-x:hidden}
+.wf-actions select{min-width:0;flex:1 1 100%;max-width:100%;text-overflow:ellipsis}
