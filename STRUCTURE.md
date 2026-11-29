@@ -66,3 +66,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/pages/ai.css` — AI prompt card styles
 - `app/js/features/token-maker.js` — token permission builder and saved tokens
 - `app/css/pages/token-maker.css` — Token maker styles
+- `app/js/ui/chronometer.js` — loads the Chronometer theme
+- `app/css/chronometer.css` — brass and malachite theme
