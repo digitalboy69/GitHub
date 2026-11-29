@@ -68,3 +68,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/pages/token-maker.css` — Token maker styles
 - `app/js/ui/chronometer.js` — loads the Chronometer theme
 - `app/css/chronometer.css` — brass and malachite theme
+- `app/js/ui/atelier.js` — app bar, repo toolbar and menu structure
+- `app/css/atelier.css` — layout system for all screens

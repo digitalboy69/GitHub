@@ -1,0 +1,44 @@
+/* Atelier: one layout system for every screen */
+#main{max-width:760px;margin-inline:auto;padding-inline:16px}
+header{min-height:66px;gap:8px;padding-inline:12px}
+header .sp{display:none}
+.at-brand{order:-1;flex:1;min-width:0;line-height:1.2}.at-brand small{display:block;font-size:11px;color:var(--p)}
+.at-brand b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:400 20px var(--serif)}
+header button{width:40px;height:40px;min-height:40px;padding:0;justify-content:center;flex:none;border-radius:50%}
+header .at-out svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#psw{width:112px;height:40px;min-height:40px;border-radius:99px;flex:none}
+header .av,header .un{display:none}
+#main>h2{font-size:30px;line-height:1.2;margin:14px 0 4px;overflow-wrap:anywhere}
+#main h3,#tb h3{display:flex;align-items:center;gap:12px;margin:26px 0 12px;font-size:18px}
+#main h3::after,#tb h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--p) 55%,transparent),transparent)}
+#main button,#main .btn{min-height:44px;border-radius:13px}
+#main input:not([type=checkbox]):not([type=radio]),#main select{min-height:48px;border-radius:14px}
+#main button:not(.pri):not(.dan):not(.sel):not(.on):not(.wf-sel):not(.al-sel){border-color:color-mix(in srgb,var(--p) 28%,var(--bd))}
+#main .row{gap:9px}
+.row.at-actions{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px 10px;scrollbar-width:none}
+.at-actions>*{flex:none;white-space:nowrap}.at-actions>a{display:inline-flex;align-items:center;padding:0 6px}
+.tabs{gap:2px;padding:0 4px;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:color-mix(in srgb,var(--bg) 90%,transparent);box-shadow:none}
+.tabs button,#main .tabs button,#main .tabs button.on{flex:none;border:0;border-radius:0;background:none;box-shadow:none;color:var(--tx2);border-bottom:2px solid transparent;animation:none}
+#main .tabs button.on{color:var(--tx);border-bottom-color:var(--p)}
+.list{border-radius:20px}
+.list .item{min-height:62px;padding:13px 16px;border-bottom-color:color-mix(in srgb,var(--p) 14%,var(--bd))}
+.list .item[onclick]::after{content:"›";margin-left:auto;padding-left:6px;font:400 24px/1 var(--serif);color:var(--p)}
+.list .item.dk-repo{position:relative;padding-right:34px;border-radius:20px}
+.list .item.dk-repo::after{position:absolute;right:14px;top:50%;translate:0 -50%}
+.card{border-radius:20px}
+pre{border-radius:16px;border:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 75%,var(--card))}
+dialog[open]{border:1px solid color-mix(in srgb,var(--p) 45%,transparent);box-shadow:0 -20px 60px -20px #000c}
+#dlg[open]::before{content:"";display:block;width:44px;height:4px;margin:0 auto 12px;border-radius:9px;background:var(--p);opacity:.6}
+#toast{top:76px;bottom:auto;left:12px;right:12px;align-items:center}
+#toast div{max-width:440px;border:1px solid var(--p);border-radius:16px;background:var(--elev)}
+aside{width:min(310px,86vw);padding:18px 14px}
+aside h1{font-size:25px}
+aside .me{order:0;margin:8px 0 18px;padding:14px;border:1px solid color-mix(in srgb,var(--p) 40%,transparent);border-radius:18px;background:var(--card)}
+aside .me img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 2px var(--p)}
+aside .nav{min-height:52px;margin-bottom:6px;border-radius:14px;font-size:15px}
+.sk{border-radius:20px}
+#tb .list .item[onclick]{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;column-gap:12px}
+#tb .list .item[onclick]>*{flex:0 0 auto;width:auto;margin:0}#tb .list .item[onclick]>.g{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+#tb .list .item[onclick]::after{flex:none;margin-left:auto}
+#main .lib-tools>*{font-size:12px;white-space:normal;line-height:1.25}
+#main .tabs button:not(.on){border-color:transparent!important}
