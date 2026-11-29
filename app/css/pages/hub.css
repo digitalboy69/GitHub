@@ -1,0 +1,11 @@
+#hb-find{margin-top:14px}
+.hb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.hb-link{display:flex;align-items:stretch;border:1px solid color-mix(in srgb,var(--p) 25%,var(--bd));border-radius:16px;background:var(--card);overflow:hidden}.hb-link[hidden]{display:none}
+.hb-link a{flex:1;min-width:0;padding:11px 4px 11px 12px;font-weight:600;font-size:13px;line-height:1.3;color:var(--tx)}.hb-link small{display:block;margin-top:3px;font-weight:400;color:var(--tx2)}
+#main .hb-link button{flex:none;width:36px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--p)}
+.hb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+#hb .hb-perm{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;font-size:13px}.hb-perm select{width:138px;flex:none}
+#hb .card>.btn,#hb .card>button{width:100%;justify-content:center;margin-top:10px}
+.hb-red{padding:11px;border:2px solid var(--bad);border-radius:14px;color:var(--bad)}
+.hb-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 8px;align-items:center;margin-top:10px;overflow-wrap:anywhere}.hb-item span{grid-row:2}.hb-item button{grid-row:1/span 2}
+#main #hb .card>button.pri,#main #hb .card>button.pri:focus{box-shadow:none}

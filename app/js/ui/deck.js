@@ -1,7 +1,7 @@
 /* ---------- Flight deck: dock, dashboard hero, repo cards ---------- */
 (()=>{
-document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'app/css/deck.css?v=2'}));
-const items=[['dash','Home','M3 11l9-8 9 8M5 10v10h14V10'],['repos','Repos','M5 4h14v16H7a2 2 0 010-4h12M5 18V4'],['auto','Automate','M13 2L4 14h7l-1 8 9-12h-7z'],['menu','Menu','M4 7h16M4 12h16M4 17h10']];
+document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'app/css/deck.css?v=3'}));
+const items=[['dash','Home','M3 11l9-8 9 8M5 10v10h14V10'],['repos','Repos','M5 4h14v16H7a2 2 0 010-4h12M5 18V4'],['auto','Automate','M13 2L4 14h7l-1 8 9-12h-7z'],['hub','Hub','M12 3a9 9 0 100 18 9 9 0 000-18zM15.500 8.500l-2 5-5 2 2-5z'],['menu','Menu','M4 7h16M4 12h16M4 17h10']];
 const colors={JavaScript:'#f1e05a',TypeScript:'#3178c6',HTML:'#e34c26',CSS:'#8b5cf6',Python:'#4B8BBE',Java:'#b07219',Kotlin:'#A97BFF',Go:'#00ADD8',Rust:'#dea584',PHP:'#777BB4',Shell:'#89e051',Dart:'#00B4AB',Swift:'#F05138',Ruby:'#CC342D','C++':'#f34b7d','C#':'#178600'};
 const dock=document.createElement('nav');dock.id='dk-dock';dock.setAttribute('aria-label','Main');
 dock.innerHTML='<i></i>'+items.map(([k,label,d])=>`<button data-k="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${label}</button>`).join('');
