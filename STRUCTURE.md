@@ -74,3 +74,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/polish.css` — fast motion and alignment fixes
 - `app/js/features/hub.js` — Hub: direct links, Supabase checklist and key box
 - `app/css/pages/hub.css` — Hub styles
+- `app/js/features/api-center.js` — labelled API key pages by category
+- `app/css/pages/api-center.css` — API Center styles
