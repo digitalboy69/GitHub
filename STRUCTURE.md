@@ -70,3 +70,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/chronometer.css` — brass and malachite theme
 - `app/js/ui/atelier.js` — app bar, repo toolbar and menu structure
 - `app/css/atelier.css` — layout system for all screens
+- `app/js/ui/polish.js` — Automate block order
+- `app/css/polish.css` — fast motion and alignment fixes

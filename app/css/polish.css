@@ -1,0 +1,28 @@
+/* ---------- speed: short motion, no stagger, no heavy blur ---------- */
+.card,.list,.st-body{backdrop-filter:none!important}
+@media(prefers-reduced-motion:no-preference){
+html #app #main>*,html #conn{animation:pf-in .16s ease-out backwards!important;animation-delay:0s!important}
+html #app .list .item,html #app .grid .card,html #conn .st-hero,html #conn .st-saved,html #conn .st-steps li,html #app .tabs button,html #dk-dock{animation:none!important}
+html #app .bar{animation-duration:.3s!important}
+html dialog[open],html #toast div{animation-duration:.18s!important;animation-delay:0s!important}
+html #app button,html #app .btn,html #app .card,html #app .item,html #app aside,html #dk-dock i{transition-duration:.16s!important;transition-delay:0s!important}}
+@keyframes pf-in{from{opacity:0;transform:translateY(6px)}}
+/* ---------- alignment ---------- */
+#psw{width:124px}
+#main .row.at-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible;margin:14px 0;padding:0}
+#main .at-actions>*{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0;padding:6px;white-space:normal;text-align:center;line-height:1.25;font-size:12.5px}
+#main .at-actions>a{border:1px solid color-mix(in srgb,var(--p) 28%,var(--bd));border-radius:13px;font-weight:600}
+#tb>.row:first-child{display:flex;flex-wrap:wrap;align-items:center}
+#tb>.row:first-child:has(>span.dim)>select{flex:1 1 100%}
+#tb>.row:first-child>span.dim{flex:1;min-width:0;overflow-wrap:anywhere;font-family:var(--mono)}
+#tb>.row:first-child:not(:has(>span.dim))>select{flex:1;min-width:0;width:auto}
+#tb>.row:first-child>.pri:only-child{width:100%;justify-content:center}
+/* ---------- Automate: editor first ---------- */
+#main .al-warn{margin:10px 0;padding:9px 13px;font-size:12.5px;border-radius:14px}
+.pf-repo{margin:0 0 12px}.pf-repo label{margin-top:4px}
+#main .lib,#main .card.ai{margin:14px 0 0}.lib h3{margin-top:0!important}
+#psw{width:134px;font-size:12px;padding-left:12px;text-overflow:ellipsis}
+#main #sc{min-height:180px;height:26vh}
+#main .ai .ai-tick input,#main .ai .ai-tick input:focus{border:0;box-shadow:none;padding:0;border-radius:6px}
+.ai>details{margin-top:12px}
+#main #sc{min-height:160px;height:22vh}
