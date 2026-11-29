@@ -63,3 +63,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `.github/workflows/apply-patch.yml` — applies patch files from patches/ and deploys
 - `app/js/features/library.js` — saved scripts and target repo picker
 - `app/css/pages/library.css` — saved script styles
+- `app/js/features/ai-prompt.js` — AI prompt builder with repo link and API tick boxes
+- `app/css/pages/ai.css` — AI prompt card styles
