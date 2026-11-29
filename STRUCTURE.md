@@ -65,3 +65,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/pages/library.css` — saved script styles
 - `app/js/features/ai-prompt.js` — AI prompt builder with repo link and API tick boxes
 - `app/css/pages/ai.css` — AI prompt card styles
+- `app/js/features/token-maker.js` — token permission builder and saved tokens
+- `app/css/pages/token-maker.css` — Token maker styles

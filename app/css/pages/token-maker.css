@@ -1,0 +1,19 @@
+.tm-open{width:100%;justify-content:center;margin:0 0 10px;min-height:46px}
+#tm-dlg[open]{width:100%;max-width:560px;max-height:94dvh;overflow:auto;padding:0 14px 20px;margin:auto auto 0;border-radius:28px 28px 0 0}
+.tm-head{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:3;margin:0 -14px;padding:14px;background:var(--elev);font-size:18px}
+#tm-dlg header::after{display:none}
+#tm-dlg section{margin-top:12px;padding:14px;border:1px solid var(--bd);border-radius:20px;background:var(--card)}
+#tm-dlg h3{margin:0 0 10px}#tm-dlg summary{padding:8px 0;font-weight:700;cursor:pointer}
+.tm-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.tm-chips button{border-radius:99px;padding:8px 14px}
+#tm-dlg button.sel{background:var(--g);color:#fff;border-color:transparent}
+.tm-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--bd);font-size:13px}
+.tm-row>span{flex:1 1 130px}
+.tm-seg{display:flex;padding:3px;border-radius:99px;background:var(--elev)}
+.tm-seg button{min-height:34px;padding:4px 12px;border:0;border-radius:99px;background:none;box-shadow:none;font-size:12px;transition:background .25s,transform .25s}
+.tm-red{margin:10px 0;padding:12px;border:2px solid var(--bad);border-radius:14px;color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.tm-red p:empty{display:none}.tm-red p{margin:8px 0 0;font-weight:700}
+#tm-go{display:flex;justify-content:center;width:100%;min-height:52px;align-items:center;text-decoration:none;color:#fff}
+.tm-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.tm-tools button{justify-content:center}
+.tm-item{margin-top:10px;padding:12px;border:1px solid var(--bd);border-radius:14px;overflow-wrap:anywhere}
+#tm-msg{position:sticky;bottom:0;margin-top:8px;padding:0 14px;border-radius:14px;font-weight:700;text-align:center}
+#tm-msg.show{padding:12px;background:var(--elev);border:1px solid var(--ok);color:var(--ok)}#tm-msg.bad{border-color:var(--bad);color:var(--bad)}
