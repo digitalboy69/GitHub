@@ -4,7 +4,7 @@ One line per file: ``- `path` — what it does``. `python3 brain/brain.py struct
 Rule: add/rename/move/delete a file => update this file in the same change. Do not read it whole: `brain.py map DIR`.
 
 ### Files
-- `index.html` — the whole GitPilot app: one-page GitHub client (repos, files, push with safety guard, issues, PRs, releases, Actions, notifications, Automate scripts) running in the browser on the GitHub API
+- `index.html` — the whole GitPilot app: one-page GitHub client (repos, files, push with safety guard, issues, PRs, releases, Actions, Automate scripts) running in the browser on the GitHub API
 - `vercel.json` — turns off Vercel's own Git deployments so only GitHub Actions deploys
 - `.vercelignore` — keeps the AI tooling and zip kit out of the public site
 - `.github/workflows/vercel-deploy.yml` — GitHub Actions: pull, build and deploy to Vercel (production on `main`, preview on same-repo PRs)
@@ -48,7 +48,6 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/js/features/repos/pulls.js` — split from index.html
 - `app/js/features/repos/actions.js` — split from index.html
 - `app/js/features/repos/releases.js` — split from index.html
-- `app/js/features/notifications.js` — split from index.html
 - `app/js/boot.js` — split from index.html
 - `app/js/core/theme-boot.js` — split from index.html
 - `app/assets/favicon.svg` — split from index.html

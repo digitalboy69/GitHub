@@ -5,7 +5,7 @@
 You are working on **GitHub**. File types here: .md x8, .py x2, .yml x1, none x1, .html x1, .json x1. This file tells you where things are and how work is done here, so you do not have to explore. **Every token and every minute counts.**
 
 ## Project in 10 lines  (FILL THIS IN - the single most valuable section)
-- What it is: **GitPilot - GitHub Command Center**, a mobile-first single-page web app to browse/edit/push repos, issues, PRs, releases, workflow runs and notifications, with a scriptable "Automate" tab. Runs 100% in the browser against the GitHub REST API (no backend). Owner/user: digitalboy69.
+- What it is: **GitPilot - GitHub Command Center**, a mobile-first single-page web app to browse/edit/push repos, issues, PRs, releases, workflow runs, with a scriptable "Automate" tab. Runs 100% in the browser against the GitHub REST API (no backend). Owner/user: digitalboy69.
 - Folders: root `index.html` = the ENTIRE app (CSS + HTML + one inline `<script>`, ~430 lines, no dependencies, no build). `.github/workflows/vercel-deploy.yml` + `vercel.json` = deploy. `brain/`, `docs/`, `.claude/`, `.githooks/`, `AI_GUIDE.md`, `STRUCTURE.md`, `symbols.idx`, `CLAUDE.md`, `AGENTS.md` = AI tooling, not part of the site.
 - Run/build/test: no build, no test suite. Open `index.html` in a browser (or `python3 -m http.server 8000`) and click through. Syntax check of the inline JS: `python3 brain/brain.py check` (runs `node --check` on the extracted script).
 - Deployed to Vercel by GitHub Actions on every push to `main` (preview URL on same-repo PRs). `vercel.json` disables Vercel's own git deploys. Never push: tokens/PATs, `.vercel/`, secrets of any kind. The site is static, so anything in the repo root can be public; `.vercelignore` hides the AI tooling.
@@ -63,7 +63,6 @@ You are working on **GitHub**. File types here: .md x8, .py x2, .yml x1, none x1
 | pull requests / merge | `index.html` (~415-418) | `newPR`, `pr`, `mergePR` |
 | workflow runs (Actions tab in the app) | `index.html` (~420) | `wf` |
 | releases | `index.html` (~421-423) | `newRel`, `delRel` |
-| notifications | `index.html` (~424-426) | `notes`, `markAll` |
 | automate / run my script | `index.html` (~372-388) | `auto`, `runS` |
 | dark/light theme | `index.html` (~158-159) | `setTheme`, `toggleTheme` |
 | site not deploying / CI red / wrong URL | `.github/workflows/vercel-deploy.yml`, `vercel.json`, `.vercelignore` | - |

@@ -50,7 +50,7 @@ Run, rerun, cancel and inspect workflows, jobs and steps.
 Run your own JavaScript with a timed, filterable log.
 
 ### 🎨 Comfort
-Dark and light themes, smooth motion, reduced-motion support, multiple profiles and notifications.
+Dark and light themes, smooth motion, reduced-motion support, and multiple profiles.
 
 </td>
 </tr>
@@ -75,7 +75,7 @@ Dark and light themes, smooth motion, reduced-motion support, multiple profiles 
 | Change workflow files | Workflows: read and write |
 
 > [!NOTE]
-> Notifications need a **classic** token. Creating new repositories is simplest with a classic token that has the `repo` scope.
+> Creating new repositories is simplest with a classic token that has the `repo` scope.
 
 ## 🛡️ Safety Guard
 
