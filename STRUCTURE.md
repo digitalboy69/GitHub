@@ -76,3 +76,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/pages/hub.css` — Hub styles
 - `app/js/features/api-center.js` — labelled API key pages by category
 - `app/css/pages/api-center.css` — API Center styles
+- `app/js/features/hub-deluxe.js` — Hub layout: hero, sections and tiles
+- `app/css/pages/hub-deluxe.css` — Hub redesign styles
