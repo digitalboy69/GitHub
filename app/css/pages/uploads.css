@@ -1,0 +1,7 @@
+.up-note{margin-bottom:10px;padding:12px;border:2px solid;border-radius:16px;overflow-wrap:anywhere}.up-note p{margin:6px 0 0;font-size:13px}.up-yes{border-color:var(--ok)}.up-no{border-color:var(--bad)}
+#up-panel{position:fixed;z-index:60;left:12px;right:12px;bottom:96px;max-width:460px;max-height:55vh;overflow:auto;margin:auto;padding:14px;border:1px solid var(--p);border-radius:20px;background:var(--elev);box-shadow:0 20px 50px -15px #000}
+#up-panel div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;margin-bottom:10px;overflow-wrap:anywhere}#up-panel progress{grid-column:1/-1;width:100%;height:10px;accent-color:var(--p)}#up-panel small{color:var(--tx2)}#up-panel button{width:100%}
+.card.up-rel{margin-top:12px;padding:14px;overflow-wrap:anywhere}
+.up-file{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)}.up-file span{flex:1 1 100%}.up-file small{display:block;color:var(--tx2)}
+.up-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.up-actions button{justify-content:center}
+#up-dlg{overflow-wrap:anywhere}#up-dlg .btn,#up-dlg button{display:flex;justify-content:center;align-items:center;width:100%;min-height:46px;margin-top:10px}

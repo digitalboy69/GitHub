@@ -78,3 +78,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/pages/api-center.css` — API Center styles
 - `app/js/features/hub-deluxe.js` — Hub layout: hero, sections and tiles
 - `app/css/pages/hub-deluxe.css` — Hub redesign styles
+- `app/js/features/uploads.js` — upload checks, progress and release tools
+- `app/css/pages/uploads.css` — upload and release styles
