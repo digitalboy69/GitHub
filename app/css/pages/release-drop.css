@@ -1,0 +1,5 @@
+#main #ra-zone,#ra-dlg .ra-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:112px;margin:0 0 14px;padding:16px;border:2px dashed var(--p);border-radius:22px;background:color-mix(in srgb,var(--p) 8%,var(--card));color:var(--tx);text-align:center;cursor:pointer;overflow-wrap:anywhere}
+#ra-zone small,.ra-drop small{display:block;font-weight:400;color:var(--tx2)}
+#ra-dlg{max-height:92dvh;overflow:auto;overflow-wrap:anywhere}#ra-dlg [hidden]{display:none}
+#ra-dlg>button,#ra-dlg #ra-status>*{display:flex;justify-content:center;align-items:center;width:100%;min-height:46px;margin-top:10px}
+#ra-dlg .ra-check{display:flex;align-items:center;gap:10px}.ra-check input{width:22px;height:22px}#ra-status{margin-top:12px;font-weight:600}
