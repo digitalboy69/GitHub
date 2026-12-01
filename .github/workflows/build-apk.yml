@@ -1,0 +1,88 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['apk/**', '.github/workflows/build-apk.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read settings
+        id: cfg
+        run: |
+          url=$(jq -r .url apk/config.json)
+          name=$(jq -r .name apk/config.json)
+          case "$url" in https://*) ;; *) echo "apk/config.json needs a url that starts with https://"; exit 1;; esac
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Create the Android project
+        env:
+          APP_URL: ${{ steps.cfg.outputs.url }}
+          APP_NAME: ${{ steps.cfg.outputs.name }}
+        run: |
+          mkdir build && cd build
+          npm init -y >/dev/null
+          npm install --silent @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/assets@3
+          mkdir www && cp ../apk/www/* www/
+          jq -n --arg url "$APP_URL" --arg name "$APP_NAME" '{appId:"com.gitpilot.app",appName:$name,webDir:"www",server:{url:$url,errorPath:"error.html"}}' > capacitor.config.json
+          npx cap add android
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
+
+      - name: App icon (skipped if it fails)
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y librsvg2-bin >/dev/null
+          cd build && mkdir assets
+          rsvg-convert -w 1024 -h 1024 -b '#0A0B0E' ../app/assets/favicon.svg -o assets/icon-only.png
+          npx capacitor-assets generate --android --iconBackgroundColor '#0A0B0E' --iconBackgroundColorDark '#0A0B0E'
+
+      - name: Signing key (made once, then reused so updates install over the old app)
+        run: |
+          mkdir -p ~/.android
+          if [ ! -f apk/debug.keystore ]; then
+            keytool -genkey -v -keystore apk/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=GitPilot,O=GitPilot,C=US"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add apk/debug.keystore
+            git commit -m "Add APK signing key"
+            git push
+          fi
+          cp apk/debug.keystore ~/.android/debug.keystore
+
+      - name: Build the APK
+        run: |
+          cd build/android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/GitPilot.apk"
+
+      - name: Publish the download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view apk-latest >/dev/null 2>&1 || gh release create apk-latest --title "Android app" --notes "Latest Android build" --latest=false
+          gh release upload apk-latest GitPilot.apk --clobber
+          gh release edit apk-latest --notes "Build ${{ github.run_number }} from commit ${GITHUB_SHA::7}"
+          echo "Download: https://github.com/$GITHUB_REPOSITORY/releases/download/apk-latest/GitPilot.apk" | tee -a "$GITHUB_STEP_SUMMARY"
