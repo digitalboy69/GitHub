@@ -1,0 +1,9 @@
+.cs-warn{margin:12px 0;padding:10px 13px;border:1px solid var(--warn);border-radius:14px;color:var(--warn);font-size:12.5px}
+.cs-card{margin-top:12px;padding:14px;border-left:4px solid var(--c,var(--bd));overflow-wrap:anywhere}.cs-ok{--c:var(--ok)}.cs-warn{--c:var(--warn)}.cs-bad{--c:var(--bad)}
+.cs-card .wf-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cs-card .wf-actions>*{width:100%;justify-content:center;min-height:42px;font-size:12.5px;padding:4px}
+.cs-card .wf-actions .pri{grid-column:span 1}
+.cs-err{white-space:pre-line;margin:14px 0}
+#cs>.wf-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#cs>.wf-actions>*{width:100%;justify-content:center}
+.cs-sec{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+#cs-dlg{max-height:92dvh;overflow:auto}#cs-dlg>button{display:flex;justify-content:center;width:100%;min-height:46px;margin-top:10px}#cs-st{margin-top:10px;font-weight:600;white-space:pre-line}
+#cs details.card{margin-top:14px;padding:14px}

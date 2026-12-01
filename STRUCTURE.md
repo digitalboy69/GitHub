@@ -82,3 +82,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/pages/uploads.css` — upload and release styles
 - `app/js/features/release-drop.js` — release file drop and Action-based upload
 - `app/css/pages/release-drop.css` — release upload styles
+- `app/js/features/codespaces.js` — Codespaces screen and controls
+- `app/css/pages/codespaces.css` — Codespaces styles

@@ -1,7 +1,7 @@
 /* ---------- Atelier: app bar, repo toolbar and menu structure ---------- */
 (()=>{
 document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'app/css/atelier.css?v=1'}));
-const names={dash:'Overview',repos:'Repositories',auto:'Automate',hub:'Hub'};
+const names={dash:'Overview',repos:'Repositories',auto:'Automate',hub:'Hub',codespaces:'Codespaces'};
 let queued=false;
 function paint(){queued=false;
  const head=$('#app header');
