@@ -30,7 +30,7 @@ async function clCopy(full,br,name,priv,withWf,desc){
    try{made=await call('/user/repos',{method:'POST',body:{name:n==1?name:name+'-'+n,private:priv,auto_init:true,description:desc||undefined}})}
    catch(e){if(!/name already exists/i.test(e.message))throw e;
     if(n>=20)throw Error('That name and its numbered versions are taken. Enter a different name.');
-    if(n==1&&!confirm('You already have a repo named "'+name+'". Create the copy with a number added, such as "'+name+'-2"? Your existing repo will not change.'))throw Error('Cancelled. Enter a different name and try again.')}}
+    if(n==1&&!await uiConfirm('You already have a repo named "'+name+'". Create the copy with a number added, such as "'+name+'-2"? Your existing repo will not change.'))throw Error('Cancelled. Enter a different name and try again.')}}
   const to='/repos/'+made.full_name,ref=`${to}/git/ref/heads/${clRef(made.default_branch)}`;let parent;
   for(let i=0;!parent;i++)try{parent=(await call(ref)).object.sha}catch(e){if(i>5)throw e;await new Promise(r=>setTimeout(r,1000))}
   let tree,batch=[],chars=0,done=0;

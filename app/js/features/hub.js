@@ -35,7 +35,7 @@ function hub(){const d=hubGet(),all=hubLinks(d.ref);
   if(act=='save'){const v=$('#hb-key').value.trim();if(hubSecret(v))return toast('Secret keys are not allowed here. Keep them on your server.',1);if(!/^(sbp_|sb_publishable_|https:\/\/[a-z0-9]+\.supabase\.co)/.test(v))return toast('Paste an access token, publishable key or project URL',1);
    n.keys.unshift({name:$('#hb-name').value.trim()||'Supabase',value:v});if(hubSet(n)){const y=scrollY;hub();scrollTo(0,y);toast('Saved')}}
   if(copy)put(n.keys[copy].value,'Copied');
-  if(del&&confirm('Remove this saved item? A token stays active until revoked on Supabase.')){n.keys.splice(+del,1);hubSet(n);hub()}}}
+  if(del&&await uiConfirm('Remove this saved item? A token stays active until revoked on Supabase.')){n.keys.splice(+del,1);hubSet(n);hub()}}}
 const hubSecret=v=>{if(v.startsWith('sb_secret_'))return true;if(!v.startsWith('eyJ'))return false;try{return atob(v.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')).includes('service_role')}catch{return true}};
 /* AI prompt: optional Supabase details */
 const hubBuild=aiBuild;
@@ -43,5 +43,5 @@ aiBuild=function(mask){const text=hubBuild(mask);if(!$('#ai-sb')?.checked)return
  const info=['Supabase details:',d.ref&&`Project URL: https://${d.ref}.supabase.co`,...d.keys.map(k=>`${k.name}: ${mask&&!k.value.startsWith('http')?'•••••••• (hidden in preview)':k.value}`),'Ask me before changing or deleting database data. Never repeat tokens.'].filter(Boolean).join('\n');
  const at=text.lastIndexOf('My task: ');return text.slice(0,at)+info+'\n\n'+text.slice(at)};
 const hubAuto=auto;
-auto=function(){hubAuto();$('#ai-token')?.insertAdjacentHTML('beforebegin','<label class="ai-tick"><input type="checkbox" id="ai-sb" onchange="if(this.checked&&!confirm(\'Saved Supabase keys and tokens will be copied into the prompt. Anyone who can read that chat can use them. Continue?\'))this.checked=false;aiShow()"><span>Add Supabase details</span></label>')};
+auto=function(){hubAuto();$('#ai-token')?.insertAdjacentHTML('beforebegin','<label class="ai-tick"><input type="checkbox" id="ai-sb" onchange="hubTick(this)"><span>Add Supabase details</span></label>')};
 document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'app/css/pages/hub.css?v=1'}));

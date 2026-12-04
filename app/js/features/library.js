@@ -6,9 +6,9 @@ function libList(){const box=$('#lib-list');if(!box)return;box.innerHTML=libGet(
 function libSave(){const code=$('#sc').value;if(!code.trim())return toast('The script box is empty',1);
  form('Save script',[{l:'Name (an existing name is replaced)',n:'n'}],async v=>{const name=(v.n||'').trim();if(!name)throw Error('Enter a name');
   if(libPut([{name,code},...libGet().filter(s=>s.name!=name)]))toast('Saved on this device')},'Save')}
-function libUse(i,run){const s=libGet()[i];if(!s)return;if(alBusy)return toast('A script is already running',1);
- if(run&&!confirm(`Run "${s.name}" on ${libTarget||'no selected repo'}?`))return;alReplace(s.code);if(run)runS();else toast('Loaded into the editor')}
-function libDel(i){const s=libGet()[i];if(s&&confirm(`Delete "${s.name}"?`))libPut(libGet().filter(x=>x.name!=s.name))}
+async function libUse(i,run){const s=libGet()[i];if(!s)return;if(alBusy)return toast('A script is already running',1);
+ if(run&&!await uiConfirm(`Run "${s.name}" on ${libTarget||'no selected repo'}?`))return;alReplace(s.code);if(run)runS();else toast('Loaded into the editor')}
+async function libDel(i){const s=libGet()[i];if(s&&await uiConfirm(`Delete "${s.name}"?`))libPut(libGet().filter(x=>x.name!=s.name))}
 function libImport(el){el.files[0]?.text().then(t=>{const add=JSON.parse(t).filter(s=>typeof s.name=='string'&&typeof s.code=='string');const names=new Set(add.map(s=>s.name));if(libPut([...add,...libGet().filter(s=>!names.has(s.name))]))toast('Imported '+add.length+' scripts')}).catch(()=>toast('That is not a script backup file',1)).finally(()=>el.value='')}
 async function libRepos(){try{const all=await load(),sel=$('#lib-repo');if(!sel)return;if(libTarget&&!all.some(r=>r.full_name==libTarget)&&libTarget!=S.repo?.full_name)libTarget='';
  const names=[...new Set([libTarget,...all.map(r=>r.full_name)].filter(Boolean))];sel.innerHTML='<option value="">No repo selected</option>'+names.map(n=>`<option ${n==libTarget?'selected':''}>${esc(n)}</option>`).join('')}catch(e){toast(e.message,1)}}

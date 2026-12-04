@@ -57,7 +57,7 @@ d.onclick=async e=>{
  if(act=='copy'){try{await navigator.clipboard.writeText(t.token);say('Token copied.')}catch{say('Copy was blocked.',1)}}
  if(act=='ai'){if(!S.user)return say('Log in first.',1);try{localStorage.setItem(aiKey(),t.token)}catch{return say('Could not save.',1)}const f=$('#ai-token');if(f){f.value=t.token;$('#ai-api').checked=false;aiShow()}say('Set as your AI token.')}
  if(act=='login'){const f=$('#tk');if(!f)return say('Tap Disconnect first, then open Token maker on the login screen.',1);f.value=t.token;d.close()}
- if(act=='del'&&confirm(`Remove "${t.name}" from this app?`))keep(vault().filter((_,n)=>n!=i))};
+ if(act=='del'&&await uiConfirm(`Remove "${t.name}" from this app?`))keep(vault().filter((_,n)=>n!=i))};
 addEventListener('visibilitychange',()=>{if(left&&!document.hidden&&d.open){left=false;q('#tm-save').scrollIntoView({behavior:'smooth'});say('Welcome back. Paste your new token to save it.')}});
 const button=()=>{const b=document.createElement('button');b.type='button';b.className='tm-open';b.textContent='⚡ New token';b.onclick=open;return b};
 const old=auto;

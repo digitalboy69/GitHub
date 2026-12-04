@@ -86,3 +86,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/pages/codespaces.css` — Codespaces styles
 - `app/js/features/repo-bar.js` — repo bar: jump between repo sections from any screen
 - `app/css/pages/repo-bar.css` — repo bar styles
+- `app/js/ui/modal.js` — custom confirm, prompt and alert dialogs; reliable paste and copy
+- `app/css/modal.css` — dialog styles and small animations

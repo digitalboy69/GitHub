@@ -38,7 +38,7 @@ async function runS(){if(alBusy)return toast('A script is already running');cons
  const log=(...a)=>alAdd('log',a),warn=(...a)=>alAdd('warn',a),error=(...a)=>alAdd('err',a),check=()=>{if(stopF)throw Error('Stopped')};
  const call=async(p,o)=>{check();const s=performance.now(),tag=(o?.method||'GET')+' '+p.replace('https://api.github.com','');try{const r=await gh(p,o);alAdd('api',[tag+' · '+Math.round(performance.now()-s)+' ms']);return r}catch(e){alAdd('api',[tag+' · failed: '+e.message]);throw e}};
  const progress=(d,t)=>{const i=$('#al-prog i');if(i){i.style.width=Math.min(100,d/t*100)+'%';i.style.animation='none'}};
- const gp={gh:call,user:S.user,repo:S.repo?.full_name||null,log,warn,error,progress,success:(...a)=>alAdd('ok',a),sleep:async ms=>{await new Promise(r=>setTimeout(r,ms));check()},confirm:async m=>confirm(m),
+ const gp={gh:call,user:S.user,repo:S.repo?.full_name||null,log,warn,error,progress,success:(...a)=>alAdd('ok',a),sleep:async ms=>{await new Promise(r=>setTimeout(r,ms));check()},confirm:async m=>uiConfirm(m),prompt:async(m,d)=>uiPrompt(m,{value:d}),alert:async m=>uiAlert(m),
   read:async(r,p,b)=>dec((await call(`/repos/${r}/contents/${p}${b?'?ref='+b:''}`)).content),
   write:async(r,p,t,m,b)=>{let sha;try{sha=(await call(`/repos/${r}/contents/${p}${b?'?ref='+b:''}`)).sha}catch{check()}return call(`/repos/${r}/contents/${p}`,{method:'PUT',body:{message:m||'Update '+p,content:enc(t),sha,branch:b}})},
   commit:async(r,br,files,msg)=>{const rf='/repos/'+r,base=(await call(`${rf}/git/ref/heads/${br}`)).object.sha,bt=(await call(`${rf}/git/commits/${base}`)).tree.sha,tree=[];

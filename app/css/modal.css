@@ -1,0 +1,21 @@
+html dialog.um,html dialog.um[open]{border:0;padding:0;background:none;box-shadow:none;width:min(92vw,400px);max-width:92vw;margin:auto;overflow:visible;border-radius:0;animation:none;color:var(--tx)}
+dialog.um::backdrop{background:#000b;animation:um-fade .18s}
+.um-card{padding:22px;border:1px solid var(--bd);border-radius:22px;background:var(--card);box-shadow:0 30px 70px -20px #000c;animation:um-pop .2s cubic-bezier(.2,1.15,.4,1)}
+dialog.um.um-out .um-card{opacity:0;transform:scale(.97);transition:opacity .13s,transform .13s}dialog.um.um-out::backdrop{opacity:0;transition:opacity .13s}
+.um-icon{display:grid;place-items:center;width:52px;height:52px;margin-bottom:14px;border-radius:16px;font-size:26px;background:color-mix(in srgb,var(--p) 18%,transparent)}
+.um-danger .um-icon{background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.um h3{margin:0 0 6px;font-size:19px}.um p{margin:0 0 16px;max-height:40vh;overflow:auto;white-space:pre-line;overflow-wrap:anywhere;font-size:14px;line-height:1.5;color:var(--tx2)}
+.um-field{display:flex;gap:8px;align-items:flex-start;margin-bottom:16px}.um-field input,.um-field textarea{flex:1;min-width:0;margin:0}.um-field textarea{min-height:120px}
+.um-mini{flex:none;min-height:48px;padding:0 14px;border-radius:12px}
+.um-actions{display:flex;gap:10px}.um-actions button{flex:1;display:flex;justify-content:center;align-items:center;min-height:48px;border-radius:13px}
+.um-ok{background:var(--g,var(--p));color:var(--on,#fff);border:1px solid transparent}.um-danger .um-ok{background:var(--bad);color:#fff}
+@keyframes um-fade{from{opacity:0}}@keyframes um-pop{from{opacity:0;transform:translateY(14px) scale(.95)}}
+@keyframes um-toast{from{opacity:0;transform:translateY(-12px) scale(.97)}}@keyframes um-tick{50%{transform:scale(1.25)}}@keyframes um-bounce{50%{transform:translateY(-3px) scale(1.12)}}
+@media(prefers-reduced-motion:no-preference){
+html #app #main button:active,html #app #main .btn:active{transform:scale(.97);transition-duration:.08s}
+html #app .card:active,html #app .item:active{transform:scale(.992)}
+html #toast div{animation:um-toast .24s cubic-bezier(.2,1.1,.4,1)!important}
+html input[type=checkbox]:checked{animation:um-tick .2s}
+html #dk-dock button.sel svg{animation:um-bounce .3s}
+details[open]>:not(summary){animation:um-fade .22s}}
+@media(prefers-reduced-motion:reduce){.um-card,dialog.um::backdrop{animation:none}}

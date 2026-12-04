@@ -42,7 +42,7 @@ T.releases=async()=>{const base=rp(),[list,top]=await Promise.all([gh(base+'/rel
  return `<div class="card up-rel"><b>${esc(r.name||r.tag_name)}</b><div><code>${esc(r.tag_name)}</code> ${r.id==latest?'<span class="tag">Latest</span>':''} ${r.draft?'<span class="tag">Draft</span>':''} ${r.prerelease?'<span class="tag warn">Pre-release</span>':''}</div><div class="dim">${ago(r.published_at||r.created_at)} · ${r.assets.reduce((a,f)=>a+f.download_count,0)} downloads</div>
  ${r.assets.map((f,k)=>`<div class="up-file"><span>${esc(f.name)}<small>${size(f.size)} · ${f.download_count} downloads</small></span><button onclick="upFile('copy',${i},${k})">Copy link</button>${r.id==latest?`<button onclick="upFile('forever',${i},${k})">Latest link</button>`:''}<button class="dan" onclick="upFile('del',${i},${k})">Delete</button></div>`).join('')}
  <div class="up-actions">${b('add','⬆ Add file','pri')}${b('link','Copy page link')}${b('pre',r.prerelease?'Make full release':'Make pre-release')}${b('draft',r.draft?'Publish':'Move to draft')}${!r.draft&&!r.prerelease&&r.id!=latest?b('latest','Set as latest'):''}${b('edit','Edit')}${b('del','Delete','dan')}</div></div>`}).join('')||'<p class="dim">No releases yet.</p>')};
-const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Link copied')}catch{prompt('Copy this link',t)}};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Link copied')}catch{uiPrompt('Copy this link',{value:t,readonly:true})}};
 const fail=e=>toast(e.message,1);
 const patch=(r,body)=>gh(`${rp()}/releases/${r.id}`,{method:'PATCH',body}).then(()=>{toast('Release updated');return T.releases()}).catch(fail);
 window.upRel=(a,i)=>{const r=rel[i];

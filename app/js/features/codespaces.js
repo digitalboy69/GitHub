@@ -29,7 +29,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#cs [data-a]');i
  if(a=='refresh')return csReload();if(a=='new')return create();
  if(a=='start')return act(()=>gh(api(`/${c.name}/start`),{method:'POST'}),'Starting…');
  if(a=='stop')return act(()=>gh(api(`/${c.name}/stop`),{method:'POST'}),'Stopping…');
- if(a=='link'){navigator.clipboard.writeText(c.web_url).then(()=>toast('Link copied'),()=>prompt('Copy this link',c.web_url));return}
+ if(a=='link'){navigator.clipboard.writeText(c.web_url).then(()=>toast('Link copied'),()=>uiPrompt('Copy this link',{value:c.web_url,readonly:true}));return}
  if(a=='repo')return openRepo(c.repository.full_name);
  if(a=='rename')return form('Rename codespace',[{l:'Name',n:'n',v:c.display_name||''}],v=>act(()=>gh(api('/'+c.name),{method:'PATCH',body:{display_name:v.n}}),'Renamed'),'Save');
  if(a=='size')return resize(c);

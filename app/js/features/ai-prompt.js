@@ -1,6 +1,6 @@
 /* ---------- Automate: ready-made AI prompt with optional repo link and API access ---------- */
 let aiTask='';
-const AI_RULES=`Reply with one complete JavaScript code block (never a patch, diff or terminal command) for my GitPilot web app, which runs it in the browser as the body of an async function (top-level await and return work; no import, require or Node.js) with these helpers: gp.repo (selected "owner/name", may be null), await gp.gh(path,{method,body}) for the GitHub REST API (body is an object), await gp.read(repo,path,branch) for file text, await gp.commit(repo,branch,[{path,text}],message) to create or overwrite files in one commit, await gp.confirm(message) before any change, and gp.log, gp.success, gp.error for output; read existing files before editing, stop if text to replace isn't found exactly once, and never guess code you haven't seen (ask me for it instead).`;
+const AI_RULES=`Reply with one complete JavaScript code block (never a patch, diff or terminal command) for my GitPilot web app, which runs it in the browser as the body of an async function (top-level await and return work; no import, require or Node.js) with these helpers: gp.repo (selected "owner/name", may be null), await gp.gh(path,{method,body}) for the GitHub REST API (body is an object), await gp.read(repo,path,branch) for file text, await gp.commit(repo,branch,[{path,text}],message) to create or overwrite files in one commit, await gp.confirm(message) before any change, await gp.prompt(message,default) for text input, and gp.log, gp.success, gp.error for output; read existing files before editing, stop if text to replace isn't found exactly once, and never guess code you haven't seen (ask me for it instead).`;
 const aiKey=()=>'gp.aitoken.'+(S.user?.login||'');
 const aiSaved=()=>{try{return localStorage.getItem(aiKey())||''}catch{return''}};
 const aiRepo=()=>$('#lib-repo')?libTarget:S.repo?.full_name||'';
@@ -15,10 +15,10 @@ If you cannot make network requests, say so and follow the script rules below.`,
  else out.push(AI_RULES);
  out.push('My task: '+aiTask);return out.join('\n\n')}
 function aiShow(){const v=$('#ai-view');if(v)v.textContent=aiBuild(true)}
-function aiTick(box){
+async function aiTick(box){
  if(box.id=='ai-repo'&&box.checked&&!aiRepo()){box.checked=false;toast('Choose a repo in "Run on repo" first',1)}
  if(box.id=='ai-api'&&box.checked){const own=$('#ai-token').value.trim();
-  box.checked=confirm(own?'Your AI token will be copied inside the prompt. Anyone who can read that chat can use it. Continue?':'WARNING: no AI token entered, so your LOGIN token will be copied inside the prompt with ALL its permissions. Anyone who can read that chat can use it. A limited AI token is much safer.\n\nUse the login token anyway?')}
+  box.checked=await uiConfirm(own?'Your AI token will be copied inside the prompt. Anyone who can read that chat can use it. Continue?':'WARNING: no AI token entered, so your LOGIN token will be copied inside the prompt with ALL its permissions. Anyone who can read that chat can use it. A limited AI token is much safer.\n\nUse the login token anyway?')}
  aiShow()}
 function aiToken(el){try{el.value.trim()?localStorage.setItem(aiKey(),el.value.trim()):localStorage.removeItem(aiKey())}catch{}$('#ai-api').checked=false;aiShow()}
 async function aiCopy(){
