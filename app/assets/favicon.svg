@@ -1,1 +1,21 @@
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#7C5CFC'/><stop offset='1' stop-color='#4F8CFF'/></linearGradient></defs><rect width='32' height='32' rx='9' fill='url(#g)'/><path d='M16 6l5 12-5-2-5 2z' fill='#fff'/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GitPilot">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C5CFC"/>
+      <stop offset="0.55" stop-color="#4F8CFF"/>
+      <stop offset="1" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#06080E"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#g)"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#glow)"/>
+  <g fill="#FFFFFF" font-family="'Segoe UI',system-ui,-apple-system,sans-serif" font-weight="800" font-size="26" text-anchor="middle" letter-spacing="-1.5">
+    <text x="24" y="41">G</text>
+    <text x="40" y="41">P</text>
+  </g>
+  <circle cx="49" cy="15" r="3" fill="#F472B6"/>
+</svg>
