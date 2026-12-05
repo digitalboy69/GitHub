@@ -13,3 +13,30 @@ const toggleTheme=e=>{
   setTheme(document.documentElement.dataset.t=='light'?'dark':'light');
 };
 setTheme(document.documentElement.dataset.t||'dark');
+
+
+/* 🎨 Nav indicator auto-sync + cursor glow */
+(function(){
+  const moveInd=()=>{
+    const aside=document.querySelector('#sb');
+    if(!aside) return;
+    const ind=aside.querySelector('.nav-ind');
+    const on=aside.querySelector('.nav.on');
+    if(!ind||!on) return;
+    ind.style.height=on.offsetHeight+'px';
+    ind.style.transform='translateY('+on.offsetTop+'px)';
+    requestAnimationFrame(()=>ind.classList.add('ready'));
+  };
+  // Cursor glow tracker for nav buttons
+  document.addEventListener('pointermove',(e)=>{
+    const b=e.target.closest('#sb .nav');
+    if(!b) return;
+    const r=b.getBoundingClientRect();
+    b.style.setProperty('--nx',(e.clientX-r.left)+'px');
+    b.style.setProperty('--ny',(e.clientY-r.top)+'px');
+  },{passive:true});
+  // Re-sync on DOM changes (view switches / shell re-render)
+  new MutationObserver(moveInd).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  addEventListener('load',moveInd);
+  addEventListener('resize',moveInd);
+})();

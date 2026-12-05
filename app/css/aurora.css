@@ -51,4 +51,33 @@ html[data-t=light] .theme-toggle .tt-moon{opacity:1;transform:rotate(0) scale(1)
 html[data-t=light] .theme-toggle{background:color-mix(in srgb,var(--p) 8%,var(--elev))}
 @media(prefers-reduced-motion:reduce){.theme-toggle svg,.theme-toggle::after,.theme-toggle:hover::after{transition:none!important;animation:none!important}}
 
+
+/* 🎨 Nav — cursor-follow glow, active icon glow, stagger-in */
+aside .nav{overflow:hidden}
+aside .nav::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(circle at var(--nx,-300px) var(--ny,-300px),color-mix(in srgb,var(--p) 42%,transparent),transparent 60%);
+  opacity:0;transition:opacity .25s;
+}
+aside .nav:hover::after{opacity:1}
+aside .nav.on::after{
+  background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--c3,#2DD4BF) 22%,transparent),transparent 70%);
+  opacity:1;
+}
+aside .nav>span{filter:drop-shadow(0 0 0 transparent);transition:filter .3s,transform .4s var(--spring)}
+aside .nav:hover>span{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--p) 60%,transparent))}
+aside .nav.on>span{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--c3,#2DD4BF) 70%,transparent));transform:scale(1.25) rotate(-6deg)}
+
+@keyframes nav-in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+aside .nav{animation:nav-in .45s var(--ease) backwards}
+aside .nav:nth-of-type(1){animation-delay:.02s}
+aside .nav:nth-of-type(2){animation-delay:.06s}
+aside .nav:nth-of-type(3){animation-delay:.10s}
+aside .nav:nth-of-type(4){animation-delay:.14s}
+aside .nav:nth-of-type(5){animation-delay:.18s}
+aside .nav:nth-of-type(6){animation-delay:.22s}
+
+/* Cursor glow on nav follows pointer */
+aside .nav{--nx:-300px;--ny:-300px}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
