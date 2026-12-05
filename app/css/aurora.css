@@ -35,4 +35,20 @@ dialog[open]{animation:gp-pop .5s var(--spring)}
 @keyframes gp-slide{from{opacity:0;transform:translateX(-18px)}}
 @keyframes gp-grow{from{transform:scaleX(0)}}
 @keyframes gp-rip{from{opacity:.3;transform:scale(0)}to{opacity:0;transform:scale(9)}}
+
+/* 🌞↔🌙 Animated theme toggle */
+.theme-toggle{position:relative;overflow:hidden;transition:transform .35s var(--spring),box-shadow .3s,background .3s,border-color .3s}
+.theme-toggle svg{position:absolute;inset:0;margin:auto;width:18px;height:18px;transition:opacity .35s var(--ease),transform .5s var(--spring)}
+.theme-toggle .tt-sun{opacity:1;transform:rotate(0) scale(1)}
+.theme-toggle .tt-moon{opacity:0;transform:rotate(-90deg) scale(.5)}
+html[data-t=light] .theme-toggle .tt-sun{opacity:0;transform:rotate(90deg) scale(.5)}
+html[data-t=light] .theme-toggle .tt-moon{opacity:1;transform:rotate(0) scale(1)}
+.theme-toggle:hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--p) 35%,transparent),0 0 22px -6px var(--p)}
+.theme-toggle:active{transform:scale(.92)}
+.theme-toggle::after{content:"";position:absolute;inset:-2px;border-radius:50%;pointer-events:none;opacity:0;box-shadow:0 0 0 2px var(--p),0 0 18px -2px var(--c3);transition:opacity .3s}
+.theme-toggle:hover::after{opacity:.9;animation:tt-pulse 1.6s ease-in-out infinite}
+@keyframes tt-pulse{50%{box-shadow:0 0 0 3px var(--c3),0 0 26px 0 var(--c1)}}
+html[data-t=light] .theme-toggle{background:color-mix(in srgb,var(--p) 8%,var(--elev))}
+@media(prefers-reduced-motion:reduce){.theme-toggle svg,.theme-toggle::after,.theme-toggle:hover::after{transition:none!important;animation:none!important}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
