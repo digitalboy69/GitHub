@@ -88,3 +88,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/pages/repo-bar.css` — repo bar styles
 - `app/js/ui/modal.js` — custom confirm, prompt and alert dialogs; reliable paste and copy
 - `app/css/modal.css` — dialog styles and small animations
+- `app/js/features/vars.js` — token slots, variables and editable AI prompt template
+- `app/css/pages/vars.css` — Variables styles

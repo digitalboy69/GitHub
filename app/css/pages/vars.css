@@ -1,0 +1,11 @@
+#vr .card{margin-top:12px;padding:14px;overflow-wrap:anywhere}
+.vr-red{margin:10px 0;padding:11px 13px;border:1px solid var(--bad);border-radius:14px;color:var(--bad);font-size:13px}
+.vr-slot input{margin:10px 0}.vr-slot a{display:inline-block;margin-top:10px;font-size:13px}
+.vr-saved{margin:10px 0}.vr-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:8px}.vr-row button{justify-content:center}
+.vr-var{display:flex;justify-content:space-between;align-items:center;gap:10px}.vr-var .vr-row{flex:none;grid-template-columns:repeat(2,auto);margin:0}
+.vr-chk{display:flex;align-items:center;gap:10px;margin:10px 0}.vr-chk input{width:22px;height:22px}
+.vr-built>div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--bd);cursor:pointer}.vr-built>div:first-child{border-top:0}.vr-built span{color:var(--tx2);text-align:right;overflow-wrap:anywhere}
+#vr code[data-a]{cursor:pointer}
+#ai-tplbox{margin:10px 0;padding:10px;border:1px solid var(--bd);border-radius:14px}#ai-tplbox summary{cursor:pointer;font-weight:650}#ai-tpl{margin:10px 0;font:12px/1.5 var(--mono,monospace);min-height:200px}
+.vr-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.vr-chips button{flex:none;min-height:34px;padding:0 10px;font:12px var(--mono,monospace)}
+#ai-slot{margin-bottom:10px}
