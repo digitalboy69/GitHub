@@ -1,0 +1,31 @@
+/* ===== page headers: no duplicate titles ===== */
+body[data-v=repos]:not(:has(#rq)) #main>h2,body[data-v=codespaces] #main>h2,body[data-v=vars] #main>h2,body[data-v=auto] #main>h2{display:none}
+body[data-v=codespaces] #main>#cs>h2,body[data-v=vars] #main>#vr>h2{display:none}
+#main>.dim,#cs>.dim,#vr>.dim{margin:14px 0}
+#main .al-warn+*,#main #cs>.dim+.grid{margin-top:4px}
+/* ===== overview header ===== */
+.dk-hero::after{right:-130px;top:-130px;opacity:.3}
+#main .dk-hero h2{font-size:23px;line-height:1.25}
+.dk-hero .row{gap:8px}.dk-hero .row button{min-height:56px;font-size:12px;line-height:1.25}
+/* ===== repo screens ===== */
+body[data-v=repos] #main>h2{font-size:24px;margin-top:10px}
+details.rp-more{margin:12px 0;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+details.rp-more>summary,details.more>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 14px;cursor:pointer;font-weight:600;list-style:none}
+details.rp-more>summary::after,details.more>summary::after{content:"▾";color:var(--p);transition:transform .2s}details[open]>summary::after{transform:rotate(180deg)}
+details.rp-more>.row{margin:0 0 12px;padding:0 12px}
+details.more{grid-column:1/-1;margin-top:4px;border-top:1px solid var(--bd)}details.more>.more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:6px 0 2px}.more-grid>*{justify-content:center}
+.rq-chips{padding-left:4px;mask-image:linear-gradient(90deg,transparent,#000 14px,#000 88%,transparent)}
+.dk-repo .g{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+/* ===== Actions ===== */
+#tb>.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#tb>.grid .card{padding:10px 6px;text-align:center}#tb>.grid .dim{font-size:10.5px;line-height:1.2}#tb>.grid .wf-num{font-size:20px}
+.wf-actions:has(>button[onclick*="wfStart"])>*{flex:1;min-width:0;padding:0 8px;font-size:12.5px}.wf-actions:has(>button[onclick*="wfStart"]){flex-wrap:nowrap}
+.wf-actions:has(>button[onclick*="wfSet('f'"]){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.wf-actions:has(>button[onclick*="wfSet('f'"])>*{flex:none;white-space:nowrap}
+/* ===== Automate, Codespaces ===== */
+#al-logs{height:auto;min-height:110px;max-height:340px}
+.cs-card .wf-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-card details.more{margin-top:2px}
+/* ===== every pop-up shares one look ===== */
+html dialog#dlg[open]{width:min(92vw,400px);max-width:92vw;margin:auto;padding:22px;border:1px solid var(--bd);border-radius:22px;background:var(--card);box-shadow:0 30px 70px -20px #000c;animation:um-pop .2s cubic-bezier(.2,1.15,.4,1);overflow:auto;max-height:90dvh}
+html #dlg[open]::before{display:none}#dlg::backdrop{background:#000b}
+#dlg h3{font-size:19px;margin:0 0 6px}#dlg p{margin:0 0 16px;color:var(--tx2);line-height:1.5}
+#dlg .row{display:flex;gap:10px}#dlg .row button{flex:1;min-height:48px;justify-content:center}

@@ -90,3 +90,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/modal.css` — dialog styles and small animations
 - `app/js/features/vars.js` — token slots, variables and editable AI prompt template
 - `app/css/pages/vars.css` — Variables styles
+- `app/js/ui/finish.js` — folds long action rows and polishes confirm dialogs
+- `app/css/finish.css` — final layout polish for every screen
