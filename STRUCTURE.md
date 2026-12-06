@@ -94,3 +94,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/finish.css` — final layout polish for every screen
 - `app/js/features/workbench.js` — Automate workbench: target, editor, run bar and tabs
 - `app/css/workbench.css` — Automate workbench styles
+- `app/js/features/repo-ui.js` — repo header and tidy run cards
+- `app/css/pages/repo-ui.css` — repo screen styles

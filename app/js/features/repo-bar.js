@@ -1,7 +1,9 @@
-/* ---------- Repo bar: jump between a repo's sections from any screen ---------- */
+/* ---------- Repo bar: switcher and animated section tabs, on every screen of a repo ---------- */
 (()=>{
-const CHIPS=[['files','Files'],['push','Push'],['actions','Actions'],['releases','Releases'],['script','Script'],['branches','Branches'],['commits','Commits'],['issues','Issues'],['pulls','Pulls'],['tree','Structure']];
-document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'app/css/pages/repo-bar.css?v=1'}));
+const SV=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
+const CHIPS=[['files','Files','M3 7h6l2 2h10v10H3z'],['push','Push','M12 16V4m-4 4l4-4 4 4M5 20h14'],['actions','Actions','M12 21a9 9 0 100-18 9 9 0 000 18zM10 8.500l5 3.500-5 3.500z'],['releases','Releases','M3 12V4h8l10 10-8 8zM7.500 8.500h.01'],['script','Script','M13 2L4 14h7l-1 8 9-12h-7z'],['branches','Branches','M6 3v12M6 19a2 2 0 100-4 2 2 0 000 4zM18 9a2 2 0 100-4 2 2 0 000 4zM18 9a8 8 0 01-8 8'],['commits','Commits','M3 12h5M16 12h5M12 16a4 4 0 100-8 4 4 0 000 8z'],['issues','Issues','M12 21a9 9 0 100-18 9 9 0 000 18zM12 8v5M12 16h.01'],['pulls','Pulls','M6 4a2 2 0 100 4 2 2 0 000-4zM6 8v8M6 20a2 2 0 100-4 2 2 0 000 4zM18 20a2 2 0 100-4 2 2 0 000 4zM18 16V9a3 3 0 00-3-3h-3'],['tree','Structure','M5 4h6v5H5zM13 15h6v5h-6zM8 9v9h5M13 17.500H8']];
+document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'app/css/pages/repo-bar.css?v=2'}));
+const hue=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
 const current=()=>S.repo?.full_name||(S.view=='auto'&&typeof libTarget!='undefined'&&libTarget)||'';
 async function jump(t,name){
  if(t=='script'){if(S.view=='auto')return;S.tab=S.tab||'files';if(S.repo?.full_name==name)return go('auto');S.repo=null;go('auto');return}
@@ -10,6 +12,9 @@ async function jump(t,name){
 window.rqPick=async()=>{const all=await load();form('Switch repository',[{l:'Repository',n:'r',t:'select',o:all.map(r=>r.full_name)}],async v=>{
  if(S.view!='auto')return jump(S.tab||'files',v.r);
  const r=await gh('/repos/'+v.r);S.repo=r;S.branch=r.default_branch;if(typeof libTarget!='undefined')libTarget=v.r;auto()},'Open')};
+function slide(bar,smooth){const on=bar.querySelector('.rq-chips .on'),ind=bar.querySelector('.rq-ind'),sc=bar.querySelector('.rq-scroll');if(!on||!ind)return;
+ ind.style.width=on.offsetWidth+'px';ind.style.transform=`translateX(${on.offsetLeft}px)`;
+ sc.scrollTo({left:on.offsetLeft-(sc.clientWidth-on.offsetWidth)/2,behavior:smooth?'smooth':'auto'})}
 let queued=false;
 function paint(){queued=false;const head=$('#app header');let bar=$('#rq');if(!head)return bar?.remove();
  const name=current(),show=!!name&&['repos','auto'].includes(S.view);document.body.classList.toggle('rq-on',show&&S.view=='repos');
@@ -17,8 +22,10 @@ function paint(){queued=false;const head=$('#app header');let bar=$('#rq');if(!h
  const active=S.view=='auto'?'script':S.tab;
  if(!bar){bar=document.createElement('nav');bar.id='rq';bar.setAttribute('aria-label','Repository sections');head.after(bar);
   bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t)jump(b.dataset.t,bar.dataset.n);else rqPick()}}
- if(bar.dataset.n!=name||bar.dataset.a!=active){bar.dataset.n=name;bar.dataset.a=active;
-  bar.innerHTML=`<button class="rq-name" aria-label="Switch repository">📦 <b>${esc(name.split('/')[1]||name)}</b> ⇅</button><div class="rq-chips">${CHIPS.map(([k,l])=>`<button data-t="${k}" class="${k==active?'on':''}" ${k==active?'aria-current="page"':''}>${l}</button>`).join('')}</div>`;
-  bar.querySelector('.on')?.scrollIntoView({inline:'center',block:'nearest'})}}
+ if(bar.dataset.n!=name){bar.dataset.n=name;bar.dataset.a='';const [owner,rn]=name.split('/');
+  bar.innerHTML=`<button class="rq-name" aria-label="Switch repository"><i class="rq-mono" style="--h:${hue(name)}">${esc((rn||name)[0])}</i><span><small>${esc(rn?owner:'')}</small><b>${esc(rn||name)}</b></span>${SV('M8 9l4-4 4 4M16 15l-4 4-4-4')}</button><div class="rq-scroll"><div class="rq-chips">${CHIPS.map(([k,l,p])=>`<button data-t="${k}">${SV(p)}<span>${l}</span></button>`).join('')}<i class="rq-ind"></i></div></div>`}
+ if(bar.dataset.a!=active){const first=!bar.dataset.a;bar.dataset.a=active;
+  bar.querySelectorAll('.rq-chips button').forEach(b=>{const on=b.dataset.t==active;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+  slide(bar,!first);if(first)requestAnimationFrame(()=>bar.classList.add('ready'))}}
 new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(paint)}}).observe($('#app'),{childList:true,subtree:true});
 })();

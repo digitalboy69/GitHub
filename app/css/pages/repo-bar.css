@@ -1,8 +1,18 @@
-#rq{position:sticky;top:66px;z-index:9;display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 94%,transparent)}
-#rq .rq-name{flex:none;max-width:42%;min-height:38px;padding:0 12px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#rq .rq-name b{font-weight:650}
-.rq-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;scroll-snap-type:x proximity;mask-image:linear-gradient(90deg,#000 88%,transparent)}
-.rq-chips button{flex:none;min-height:38px;padding:0 14px;border-radius:99px;scroll-snap-align:center;white-space:nowrap}
-#rq .rq-chips button.on{background:var(--g);color:var(--on,#fff);border-color:transparent}
+#rq{position:sticky;top:66px;z-index:9;display:flex;align-items:stretch;padding:0 0 0 10px;border-bottom:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 94%,transparent)}
+#rq::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--p) 55%,transparent),transparent);pointer-events:none}
+#rq .rq-name{flex:none;display:flex;align-items:center;gap:9px;max-width:46%;min-height:54px;padding:0 12px 0 0;border:0;border-right:1px solid var(--bd);border-radius:0;background:none;box-shadow:none;text-align:left;color:var(--tx)}
+.rq-mono{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;font:400 17px var(--serif,serif);font-style:normal;background:hsl(var(--h) 45% 45%/.26);box-shadow:0 0 0 1px var(--p),0 0 0 4px var(--bg),0 0 0 5px hsl(var(--h) 45% 50%/.5);margin:0 3px}
+#rq .rq-name span{display:flex;flex-direction:column;min-width:0;line-height:1.2}#rq .rq-name small{font-size:10.5px;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rq .rq-name b{font-size:14px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rq .rq-name>svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--tx2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#rq .rq-scroll{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 26px),transparent)}
+#rq .rq-scroll::-webkit-scrollbar{display:none}
+#rq .rq-chips{position:relative;display:flex;width:max-content;padding:0 8px;mask-image:none}
+#rq .rq-chips button{position:relative;flex:none;display:flex;align-items:center;gap:7px;min-height:54px;padding:0 13px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--tx2);font-size:13.5px;font-weight:600;white-space:nowrap;transition:color .2s}
+#rq .rq-chips svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+#rq .rq-chips button:active{background:var(--hov)}
+#rq .rq-chips button.on{color:var(--p);background:radial-gradient(70% 90% at 50% 100%,color-mix(in srgb,var(--p) 16%,transparent),transparent)}
+#rq .rq-chips button.on svg{transform:translateY(-1px) scale(1.12)}
+#rq .rq-ind{position:absolute;left:0;bottom:0;height:3px;width:0;border-radius:3px 3px 0 0;background:var(--g,var(--p));box-shadow:0 -3px 14px color-mix(in srgb,var(--p) 60%,transparent)}
+#rq.ready .rq-ind{transition:transform .38s cubic-bezier(.3,1.25,.5,1),width .3s}
 body.rq-on #main .tabs{display:none}
-.wf-t{font-variant-numeric:tabular-nums}
