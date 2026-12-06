@@ -1,0 +1,47 @@
+#wb{display:flex;flex-direction:column;gap:12px;padding-bottom:96px}
+#wb svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wb-target{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--bd);border-radius:18px;background:linear-gradient(150deg,var(--elev),var(--card) 60%)}
+.wb-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--p) 16%,transparent);font-size:18px}
+.wb-grow{flex:1;min-width:0}.wb-grow small{display:block;margin-bottom:2px;font-size:11.5px;color:var(--tx2)}
+.wb-target select{min-height:36px;padding:0 30px 0 0;border:0!important;background-color:transparent!important;box-shadow:none!important;font-weight:650;font-size:15px;width:100%}
+/* editor */
+.al-box.wb-editor{position:relative;overflow:hidden;border-radius:20px;transition:box-shadow .25s,border-color .25s}
+.wb-editor:focus-within{border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 22%,transparent),var(--sh)}
+.wb-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--bd);background:color-mix(in srgb,var(--elev) 70%,transparent)}
+.wb-file{display:flex;align-items:center;gap:8px;font:600 12.5px var(--mono,monospace);color:var(--tx)}.wb-file i{width:9px;height:9px;border-radius:50%;background:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 25%,transparent)}
+.wb-head .al-meta{padding:0;font-size:11px;white-space:nowrap}
+.wb-tools{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:6px 8px!important;background:none!important;border-bottom:1px solid var(--bd)}
+.wb-tools>*{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-height:50px!important;padding:4px 0!important;border:0!important;border-radius:12px!important;background:none!important;box-shadow:none!important;color:var(--tx2);font-size:10.5px!important;font-weight:600}
+.wb-tools>*:hover,.wb-tools>*:active{background:var(--hov)!important;color:var(--tx)}.wb-tools>:disabled{opacity:.35}
+.wb-tools>:first-child{color:var(--p)}
+#sc{min-height:190px!important;height:26vh!important;border:0!important;border-radius:0!important;background:transparent!important;font-size:13px;line-height:1.6}#sc::placeholder{color:transparent}
+.wb-empty{position:absolute;inset:112px 0 54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#sc:placeholder-shown~.wb-empty{opacity:1;pointer-events:auto}
+.wb-empty b{font:650 16px var(--serif,inherit)}.wb-empty>span{max-width:240px;font-size:12.5px;color:var(--tx2)}
+.wb-float{display:grid;place-items:center;width:56px;height:56px;margin-bottom:6px;border-radius:18px;background:color-mix(in srgb,var(--p) 16%,transparent);color:var(--p);animation:wb-float 3.2s ease-in-out infinite}.wb-float svg{width:26px;height:26px}
+.wb-cta{display:flex;gap:8px;margin-top:10px}.wb-cta button{min-height:42px;padding:0 16px;border-radius:12px;gap:6px}
+.wb-warn{display:flex;align-items:center;gap:8px;margin:0;padding:9px 14px;border:0;border-top:1px solid var(--bd);border-radius:0;background:color-mix(in srgb,var(--warn) 8%,transparent);color:var(--warn);font-size:11.5px}
+/* sticky run bar */
+.wb-run{position:sticky;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:9;padding:10px;border:1px solid var(--bd);border-radius:20px;background:color-mix(in srgb,var(--side,var(--card)) 94%,transparent);box-shadow:0 14px 34px -14px #000b}
+.wb-run #al-prog{margin:0 0 10px;height:4px}.wb-run .al-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0}
+.wb-run #al-stat{grid-column:1/-1;grid-row:1;justify-self:start;padding:5px 11px}.wb-run #al-run{grid-row:2}.wb-run #al-stop{grid-row:2}
+#wb #al-run{min-height:50px;font-size:15px;font-weight:700;gap:8px;position:relative;overflow:hidden}
+#wb #al-stop{min-height:50px}
+#al-stat{display:flex;align-items:center;gap:7px;padding:7px 12px;font-size:12px;font-weight:600}#al-stat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tx2)}
+#al-stat.al-run::before{background:var(--warn);animation:wb-pulse 1s ease-in-out infinite}#al-stat.al-ok::before{background:var(--ok)}#al-stat.al-err::before{background:var(--bad)}
+#al-stat.al-ok,#al-stat.al-err{animation:wb-pop .35s cubic-bezier(.2,1.2,.4,1)}
+.wb-run:has(#al-stat.al-run) #al-run::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff55 50%,transparent 70%);animation:wb-sweep 1.1s linear infinite}
+/* tabs */
+.wb-tabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding:4px;border:1px solid var(--bd);border-radius:16px;background:var(--elev)}
+.wb-ind{position:absolute;top:4px;bottom:4px;left:0;border-radius:12px;background:var(--g,var(--p));box-shadow:0 6px 16px -8px var(--p);opacity:0;transition:transform .35s cubic-bezier(.3,1.3,.5,1),width .25s}.wb-ind.on{opacity:1}
+#wb .wb-tabs button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 4px;border:0!important;background:none!important;box-shadow:none!important;color:var(--tx2);font-size:13px;font-weight:650}
+#wb .wb-tabs button.on{color:var(--on,#fff)}
+.wb-badge{display:none;min-width:18px;padding:1px 6px;border-radius:99px;background:color-mix(in srgb,var(--tx2) 25%,transparent);font-size:10.5px;line-height:1.5}.wb-badge:not(:empty){display:inline-block}.wb-badge.bad{background:var(--bad);color:#fff}
+/* panels */
+.wb-panel{animation:wb-in .2s ease-out}.wb-panel[hidden]{display:none}
+.wb-panel>.al-box,.wb-panel>.lib,.wb-panel>.card{margin:0!important}
+.wb-flat>summary{display:none}.wb-flat{padding:14px}
+.wb-log #al-logs{height:auto;min-height:150px;max-height:46vh;background:color-mix(in srgb,var(--bg) 70%,var(--card))}
+.wb-log #al-filters{padding:8px 10px}.wb-log #al-filters button{min-height:34px;font-size:12px}
+@keyframes wb-in{from{opacity:0;transform:translateY(8px)}}@keyframes wb-float{50%{transform:translateY(-5px)}}@keyframes wb-pulse{50%{opacity:.3;transform:scale(1.3)}}@keyframes wb-sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}@keyframes wb-pop{from{transform:scale(.8)}}
+@media(prefers-reduced-motion:reduce){.wb-float,.wb-panel,#al-stat,#al-stat::before,#al-run::after{animation:none!important}.wb-ind{transition:none}}

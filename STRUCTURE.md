@@ -92,3 +92,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/pages/vars.css` — Variables styles
 - `app/js/ui/finish.js` — folds long action rows and polishes confirm dialogs
 - `app/css/finish.css` — final layout polish for every screen
+- `app/js/features/workbench.js` — Automate workbench: target, editor, run bar and tabs
+- `app/css/workbench.css` — Automate workbench styles
