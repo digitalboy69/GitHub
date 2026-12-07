@@ -96,3 +96,6 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/workbench.css` — Automate workbench styles
 - `app/js/features/repo-ui.js` — repo header and tidy run cards
 - `app/css/pages/repo-ui.css` — repo screen styles
+- `app/js/features/editor-check.js` — live syntax check and end-of-code view in Automate
+- `app/js/features/actions-errors.js` — full error text, copy buttons and log loading in Actions
+- `app/css/pages/diagnostics.css` — styles for both

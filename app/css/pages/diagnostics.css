@@ -1,0 +1,17 @@
+/* syntax chip + editor footer */
+.wb-foot{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--bd);background:color-mix(in srgb,var(--elev) 55%,transparent)}
+.wb-syn{flex:1;min-width:0;display:block;min-height:0!important;padding:5px 10px!important;border:0!important;border-radius:9px!important;background:var(--elev)!important;box-shadow:none!important;text-align:left;font:600 12px/1.4 var(--mono,monospace)!important;overflow-wrap:anywhere;color:var(--tx2)}
+.wb-syn.ok{color:#2fd37a;background:color-mix(in srgb,#2fd37a 14%,transparent)!important;animation:wb-pop .3s}
+.wb-syn.err{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)!important}
+#wb-end{flex:none;min-height:30px;padding:0 12px;border-radius:9px;font-size:12px}
+.wb-editor[data-syn=ok] .wb-file i{background:#2fd37a;box-shadow:0 0 0 3px color-mix(in srgb,#2fd37a 28%,transparent)}
+.wb-editor[data-syn=err] .wb-file i{background:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 28%,transparent)}
+.wb-editor[data-syn=ok]{border-color:color-mix(in srgb,#2fd37a 45%,var(--bd))}.wb-editor[data-syn=err]{border-color:color-mix(in srgb,var(--bad) 55%,var(--bd))}
+/* Actions errors */
+.wf-err-box{margin-top:12px;border:1px solid color-mix(in srgb,var(--bad) 45%,var(--bd));border-radius:14px;background:color-mix(in srgb,var(--bad) 6%,var(--card));overflow:hidden}
+.wf-err-h{padding:10px 12px;font-size:13px;color:var(--bad);border-bottom:1px solid color-mix(in srgb,var(--bad) 25%,var(--bd))}
+pre.wf-err,pre.wf-log{display:block;margin:0;padding:12px;max-height:52vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 var(--mono,monospace);border:0;border-radius:0;background:transparent;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+pre.wf-log{background:#0000004d;border-top:1px solid var(--bd)}
+.wf-err-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px 12px}.wf-err-act button{min-height:38px;font-size:12.5px}.wf-err-act a{margin-left:auto;font-size:12.5px}
+.wf-card:has(.wf-err-box) .wf-note{display:none}
+.wf-copyerr{color:var(--bad)}
