@@ -99,3 +99,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/js/features/editor-check.js` — live syntax check and end-of-code view in Automate
 - `app/js/features/actions-errors.js` — full error text, copy buttons and log loading in Actions
 - `app/css/pages/diagnostics.css` — styles for both
+- `app/js/features/overview-pro.js` — Overview screen and lifted-orb bottom dock
+- `app/css/overview-pro.css` — Overview and dock styles

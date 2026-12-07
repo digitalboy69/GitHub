@@ -1,0 +1,47 @@
+/* ===== Overview ===== */
+#ov{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+#ov svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ov-top{display:flex;align-items:center;gap:12px}
+.ov-av{width:52px;height:52px;border-radius:16px;object-fit:cover;background:var(--elev);box-shadow:0 0 0 1px var(--p),0 0 0 4px var(--bg),0 0 0 5px color-mix(in srgb,var(--p) 40%,transparent)}
+.ov-hi{flex:1;min-width:0;margin-left:3px}.ov-hi small{display:block;font-size:12.5px;color:var(--tx2)}
+#main .ov-hi h2{margin:2px 0 0;font-size:24px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#main .ov-hi h2::after{display:none}
+.ov-sync{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:99px;font-size:12px;color:var(--tx2)}
+.ov-sync svg{width:15px;height:15px;transition:transform .5s}.ov-sync:active svg{transform:rotate(180deg)}
+.ov-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ov-actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:12px 6px;border-radius:20px;font-size:12.5px;font-weight:650;line-height:1.2;text-align:center}
+.ov-actions button svg{width:24px;height:24px}
+.ov-actions button:not(.pri){background:linear-gradient(160deg,var(--elev),var(--card));color:var(--tx)}.ov-actions button:not(.pri) svg{color:var(--p)}
+.ov-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ov-stat{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--bd);border-radius:18px;background:linear-gradient(160deg,var(--elev),var(--card) 70%)}
+.ov-stat>svg{width:38px;height:38px;padding:9px;border-radius:12px;background:color-mix(in srgb,var(--p) 14%,transparent);color:var(--p);box-sizing:border-box}
+.ov-stat:nth-child(2)>svg{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}.ov-stat:nth-child(3)>svg{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}.ov-stat:nth-child(4)>svg{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.ov-stat .m{display:block;font:650 26px/1.1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--tx)}.ov-stat small{display:block;margin-top:2px;font-size:11.5px;color:var(--tx2)}
+.ov-note{margin:-4px 2px 0;font-size:11px;color:var(--tx2)}
+#ov h3{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 0}#ov h3::after{display:none!important}
+.ov-all{font:600 12.5px Inter,system-ui,sans-serif;color:var(--p);cursor:pointer}
+.ov-card{padding:16px;border:1px solid var(--bd);border-radius:18px;background:linear-gradient(160deg,var(--elev),var(--card) 70%)}
+.ov-bar{display:flex;gap:3px;height:10px;overflow:hidden;border-radius:99px}.ov-bar i{display:block;height:100%;border-radius:99px;transform-origin:left;animation:ov-grow .7s cubic-bezier(.2,.8,.2,1) backwards}
+.ov-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:12.5px;color:var(--tx2)}.ov-legend span{display:inline-flex;align-items:center;gap:7px}.ov-legend i{width:9px;height:9px;border-radius:50%}.ov-legend b{color:var(--tx);font-weight:650}
+.ov-list{display:flex;flex-direction:column;gap:10px}
+.ov-repo{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid var(--bd);border-radius:18px;background:linear-gradient(160deg,var(--elev),var(--card) 70%);cursor:pointer;transition:transform .15s,border-color .2s}
+.ov-repo:active{transform:scale(.985);border-color:var(--p)}
+.ov-mono{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;font:400 20px var(--serif,serif);font-style:normal;color:var(--tx);text-transform:uppercase;background:color-mix(in srgb,var(--lc) 22%,transparent);box-shadow:inset 0 -3px 0 var(--lc)}
+.ov-info{flex:1;min-width:0}.ov-name{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ov-name>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650;font-size:15px}.ov-name small{font-weight:400;font-size:12px;color:var(--tx2)}
+.ov-vis{display:inline-flex;align-items:center;gap:4px;flex:none;padding:2px 8px;border-radius:99px;background:var(--elev);font-size:10.5px;font-style:normal;color:var(--tx2)}.ov-vis svg{width:11px;height:11px}
+.ov-info p{margin:3px 0 7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--tx2)}
+.ov-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--tx2)}.ov-meta span{display:inline-flex;align-items:center;gap:5px}.ov-meta svg{width:12px;height:12px}.ov-dot{width:8px;height:8px;border-radius:50%}
+.ov-go{width:16px!important;height:16px!important;color:var(--p)}
+@keyframes ov-grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.ov-bar i{animation:none}}
+/* ===== Bottom dock ===== */
+html #dk-dock.on{grid-template-columns:repeat(5,1fr);min-height:68px;padding:8px 6px 6px;border-radius:30px;border:1px solid color-mix(in srgb,var(--p) 30%,var(--bd));background:linear-gradient(180deg,color-mix(in srgb,var(--elev) 90%,transparent),color-mix(in srgb,var(--side) 96%,transparent));box-shadow:0 1px 0 #ffffff14 inset,0 20px 44px -14px #000e;backdrop-filter:blur(16px) saturate(1.3);overflow:visible}
+html #dk-dock i{display:none}
+html #dk-dock button{position:relative;z-index:1;min-height:54px;padding:6px 0 4px;gap:4px;font-size:10.5px;font-weight:650;color:var(--tx2);transition:color .25s}
+html #dk-dock button svg{width:22px;height:22px;transition:opacity .15s,transform .25s}
+html #dk-dock button.sel{color:var(--p)}html #dk-dock button.sel svg{opacity:0;animation:none}
+html #dk-dock button:active svg{transform:scale(.88)}
+#dk-dock .dk-orb{position:absolute;z-index:2;top:-20px;left:0;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--g,var(--p));color:var(--on,#fff);box-shadow:0 0 0 6px var(--side),0 12px 26px -6px color-mix(in srgb,var(--p) 75%,transparent),inset 0 1px 0 #ffffff55;opacity:0;pointer-events:none}
+#dk-dock .dk-orb.ready{transition:left .5s cubic-bezier(.3,1.35,.5,1),opacity .2s}
+.dk-orb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:dk-pop .38s cubic-bezier(.2,1.5,.4,1)}
+@keyframes dk-pop{from{transform:scale(.5) rotate(-12deg);opacity:0}}
