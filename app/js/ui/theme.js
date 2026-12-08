@@ -1,4 +1,4 @@
-const setTheme=t=>{document.documentElement.dataset.t=t;try{localStorage.setItem('gp.theme',t)}catch{}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t=='light'?'#F3F5FB':'#06080E';const b=document.querySelector('.theme-toggle');if(b)b.setAttribute('aria-pressed',t=='light'?'true':'false')};
+const setTheme=t=>{document.documentElement.dataset.t=t;try{localStorage.setItem('gp.theme',t)}catch{}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t=='light'?'#F3F2FF':'#0A0918';const b=document.querySelector('.theme-toggle');if(b)b.setAttribute('aria-pressed',t=='light'?'true':'false')};
 const toggleTheme=e=>{
   const btn=e&&e.currentTarget?e.currentTarget:document.querySelector('.theme-toggle');
   if(btn&&e&&typeof e.clientX==='number'){

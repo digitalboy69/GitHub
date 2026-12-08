@@ -21,6 +21,6 @@ dash=async function(){try{
 const dock=$('#dk-dock');if(!dock)return;
 const orb=document.createElement('b');orb.className='dk-orb';dock.append(orb);let last='';
 function place(){const sel=dock.querySelector('button.sel');if(!sel||!dock.classList.contains('on')||!sel.offsetWidth){orb.style.opacity=0;return}
- orb.style.opacity=1;orb.style.left=(sel.offsetLeft+sel.offsetWidth/2-27)+'px';if(sel.dataset.k!=last){last=sel.dataset.k;orb.innerHTML=sel.querySelector('svg').outerHTML}requestAnimationFrame(()=>orb.classList.add('ready'))}
+ orb.style.opacity=1;orb.style.transform='translateX('+(sel.offsetLeft+sel.offsetWidth/2-27)+'px)';if(sel.dataset.k!=last){last=sel.dataset.k;orb.innerHTML=sel.querySelector('svg').outerHTML}requestAnimationFrame(()=>orb.classList.add('ready'))}
 new MutationObserver(()=>requestAnimationFrame(place)).observe(dock,{attributes:true,subtree:true,attributeFilter:['class']});addEventListener('resize',place);requestAnimationFrame(place);
 })();

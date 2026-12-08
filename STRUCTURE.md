@@ -103,3 +103,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/overview-pro.css` — Overview and dock styles
 - `app/js/features/power.js` — release downloads, repo settings, search, file moves, ZIP import
 - `app/css/pages/power.css` — styles for the power tools
+- `app/js/ui/fluid.js` — loads the Fluid colour theme
+- `app/css/fluid.css` — violet, blue and aqua theme without blur effects

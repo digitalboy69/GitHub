@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GitPilot — GitHub Command Center</title>
-<meta name="theme-color" content="#080F0D">
+<meta name="theme-color" content="#0A0918">
 <link rel="icon" type="image/svg+xml" href="app/assets/favicon.svg">
   <link rel="masked-icon" href="app/assets/favicon.svg">
   <link rel="apple-touch-icon" href="app/assets/favicon.svg">
@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 <script src="app/js/core/theme-boot.js"></script>
-<style id="pre-paint">html{background:#080F0D}html[data-t=light]{background:#E9ECE7}html:not(.ready) body{visibility:hidden}</style>
+<script>(function(){var N=window.MutationObserver;if(!N)return;var has=function(l){return [].some.call(l,function(n){return n.nodeType===1})};window.MutationObserver=function(cb){return new N(function(ms,ob){var r=ms.filter(function(m){return m.type!=="childList"||has(m.addedNodes)||has(m.removedNodes)});if(r.length)cb(r,ob)})};window.MutationObserver.prototype=N.prototype})()</script>
+<style id="pre-paint">html{background:#0A0918}html[data-t=light]{background:#F3F2FF}html:not(.ready) body{visibility:hidden}</style>
 <script>addEventListener('load',function(){document.documentElement.classList.add('ready')});setTimeout(function(){document.documentElement.classList.add('ready')},2500)</script>
 
 <!-- Styles: order matters -->
@@ -83,5 +84,6 @@
 <script src="app/js/features/actions-errors.js"></script>
 <script src="app/js/features/overview-pro.js"></script>
 <script src="app/js/features/power.js"></script>
+<script src="app/js/ui/fluid.js"></script>
 <script src="app/js/boot.js"></script>
 </body></html>
