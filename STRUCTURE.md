@@ -101,3 +101,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/pages/diagnostics.css` — styles for both
 - `app/js/features/overview-pro.js` — Overview screen and lifted-orb bottom dock
 - `app/css/overview-pro.css` — Overview and dock styles
+- `app/js/features/power.js` — release downloads, repo settings, search, file moves, ZIP import
+- `app/css/pages/power.css` — styles for the power tools
