@@ -1,0 +1,18 @@
+.pv-btn{white-space:nowrap}
+#pv-box{padding:16px;border:1px solid var(--bd);border-radius:16px;background:var(--card);overflow:hidden}
+#pv-box[hidden]{display:none}
+.md{font-size:15px;line-height:1.65;color:var(--tx);overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.md h1,.md h2,.md h3,.md h4,.md h5,.md h6{margin:1.1em 0 .45em;line-height:1.25;font-weight:650}
+.md>:first-child{margin-top:0}.md h1{font-size:26px;padding-bottom:.3em;border-bottom:1px solid var(--bd)}.md h2{font-size:21px;padding-bottom:.25em;border-bottom:1px solid var(--bd)}.md h3{font-size:18px}.md h4,.md h5,.md h6{font-size:15px}
+.md p{margin:.6em 0}.md a{color:var(--p);text-decoration:underline;text-underline-offset:2px}
+.md ul,.md ol{margin:.5em 0;padding-left:1.4em}.md li{margin:.25em 0}.md li.md-task{list-style:none;margin-left:-1.2em}.md li input{margin-right:6px;vertical-align:-2px}
+.md blockquote{margin:.8em 0;padding:.2em 1em;border-left:3px solid var(--p);background:color-mix(in srgb,var(--p) 8%,transparent);border-radius:0 10px 10px 0;color:var(--tx2)}
+.md code{padding:.15em .4em;border-radius:6px;background:var(--elev);font:13px var(--mono,monospace)}
+.md-code{margin:.8em 0;padding:14px;overflow:auto;border:1px solid var(--bd);border-radius:12px;background:var(--elev);font:12.5px/1.6 var(--mono,monospace);white-space:pre}
+.md-code code{padding:0;background:none}
+.md img{max-width:100%;height:auto;border-radius:10px}.md hr{margin:1.2em 0;border:0;border-top:1px solid var(--bd)}
+.md-tbl{margin:.8em 0;overflow-x:auto}.md table{border-collapse:collapse;min-width:100%}.md th,.md td{padding:8px 12px;border:1px solid var(--bd);text-align:left}.md th{background:var(--elev)}
+.md-miss{color:var(--tx2)}
+.pv-frame{display:block;width:100%;height:68vh;border:0;border-radius:12px;background:#fff}
+.pv-img{display:grid;place-items:center;padding:10px}.pv-img img{max-width:100%;max-height:60vh}
+.pv-json{white-space:pre-wrap;overflow-wrap:anywhere}.pv-json .k{color:var(--p)}.pv-json .s{color:var(--ok)}.pv-json .n{color:var(--warn)}.pv-json .b{color:var(--bad)}

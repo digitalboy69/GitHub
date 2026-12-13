@@ -105,3 +105,5 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/pages/power.css` — styles for the power tools
 - `app/js/ui/fluid.js` — loads the Fluid colour theme
 - `app/css/fluid.css` — violet, blue and aqua theme without blur effects
+- `app/js/features/preview.js` — Preview button: formatted Markdown, HTML, SVG and JSON
+- `app/css/pages/preview.css` — preview styles
