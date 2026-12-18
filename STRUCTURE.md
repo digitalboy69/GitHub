@@ -122,3 +122,8 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 ### Added 2026-12-18 (replace every "describe me")
 - `app/css/automate2.css` — Automate v2 - focused script studio. Linked last in body; keep the `html body #wb` prefix.
 - `app/js/features/automate2.js` — Automate v2: examples, line numbers, status in header, result summary
+
+### Added 2026-12-18 (replace every "describe me")
+- `app/css/more.css` — More features: Inbox, Stars, Gists, Insights, People, account card. Linked last in body.
+- `app/js/features/insights.js` — Repo tabs: Insights (traffic, activity, health) and People (access)
+- `app/js/features/more.js` — More API features: Inbox, Stars, Gists, dashboard account card

@@ -105,19 +105,20 @@ You are working on **GitHub**. File types here: .md x8, .py x2, .yml x1, none x1
 - 2026-12-18: Operate-mode UI pass: dashboard order, stats strip, repos filter row (`rp-top`, `rp-filters`), ui2.css polish.
 - 2026-12-18: v3 visual pass (ui2.css v3): heading font, clean surfaces, compact repo bar, empty-state copy.
 - 2026-12-18: Automate v2 (`features/automate2.js`, `css/automate2.css`): wraps `auto()` after workbench/editor-check; moves `#wb-syn` into the header, adds line gutter, examples, summary.
+- 2026-12-18: features/more.js (Inbox, Stars, Gists, account card; wraps `go` and `dash`), features/insights.js (`T.insights`, `T.people`). New tabs are listed in `tabs` (repos/list.js) and CHIPS (repo-bar.js).
 
 ## 8. Auto-generated map (do not edit)
 <!-- AUTO:START (rewritten by `python3 brain/brain.py index`; keep this block small) -->
-_2026-12-18: 129 files, 5,770 lines, 524 symbols. Biggest areas:_
+_2026-12-18: 132 files, 5,967 lines, 541 symbols. Biggest areas:_
 
 | Area | Files | Lines |
 |---|---:|---:|
-| `app` | 97 | 2,737 |
+| `app` | 100 | 2,917 |
 | `brain` | 7 | 1,501 |
-| `(root)` | 10 | 1,113 |
+| `(root)` | 10 | 1,129 |
 | `.github` | 3 | 238 |
 | `.claude` | 3 | 91 |
-| `docs` | 4 | 76 |
+| `docs` | 4 | 77 |
 | `.githooks` | 1 | 8 |
 | `apk` | 4 | 6 |
 <!-- AUTO:END -->

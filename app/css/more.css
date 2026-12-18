@@ -1,0 +1,77 @@
+/* More features: Inbox, Stars, Gists, Insights, People, account card. Linked last in body. */
+html body .sp{flex:1}
+html body .mp-bar{display:flex;align-items:center;gap:8px;margin:12px 0;flex-wrap:wrap}
+html body .mp-bar input[type=search]{flex:1;min-width:0}
+html body .mp-seg{display:inline-flex;padding:3px;border:1px solid var(--bd);border-radius:12px;background:var(--elev,var(--card))}
+html body .mp-seg button{min-height:34px;padding:0 14px;border:0;border-radius:9px;background:none;box-shadow:none;font-size:13px;font-weight:600;color:var(--tx2)}
+html body .mp-seg button.on{background:var(--card);color:var(--p);box-shadow:0 0 0 1px var(--bd),0 2px 6px -2px rgba(20,16,60,.2)}
+html body .mp-chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--tx2)}
+html body .mp-chk input{width:18px;height:18px;min-height:0;accent-color:var(--p)}
+html body .mp-k{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:color-mix(in srgb,var(--p) 12%,transparent);color:var(--p);font-size:15px}
+html body .mp-n.unread{box-shadow:inset 3px 0 0 var(--p)}
+html body .mp-n.unread b{color:var(--tx)}
+html body .mp-n:not(.unread){opacity:.72}
+html body .mp-ic{flex:none;min-width:40px;min-height:36px;padding:0 10px;font-size:13px}
+html body .mp-need{display:grid;gap:8px;margin-top:12px}
+html body .mp-need p{margin:0;font-size:13.5px;line-height:1.5}
+html body .mp-need .btn{justify-self:start}
+html body .mp-file{padding:0;overflow:hidden;margin-top:12px}
+html body .mp-fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--bd)}
+html body .mp-code{margin:0;padding:12px;max-height:60vh;overflow:auto;background:#0E0D1B;color:#E8E6FF;font:12.5px/1.55 "JetBrains Mono",ui-monospace,monospace;white-space:pre}
+
+/* Dashboard shortcuts and account */
+html body .mp-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+html body .mp-quick button{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;font-size:13.5px;font-weight:600}
+html body .mp-quick b{min-width:20px;padding:1px 6px;border-radius:99px;background:var(--p);color:#fff;font-size:11px;line-height:18px}
+html body .mp-acct{padding:14px}
+html body .mp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+html body .mp-grid b{display:block;font:700 19px var(--head);font-variant-numeric:tabular-nums}
+html body .mp-grid small,html body .mp-stat small{display:block;margin-top:2px;font-size:11.5px;color:var(--tx2)}
+html body .mp-meter{height:6px;margin:12px 0 6px;border-radius:9px;background:var(--elev,var(--bd));overflow:hidden}
+html body .mp-meter i{display:block;height:100%;border-radius:9px;background:var(--g)}
+html body .mp-orgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+html body .mp-orgs a{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border:1px solid var(--bd);border-radius:99px;font-size:13px;color:var(--tx);text-decoration:none}
+html body .mp-orgs img,html body .mp-av{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none}
+
+/* Insights */
+html body .mp-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--bd);border-radius:var(--r);background:var(--card);overflow:hidden;margin:4px 0 8px}
+html body .mp-stat{padding:12px 4px;text-align:center;min-width:0}
+html body .mp-stat+.mp-stat{border-left:1px solid var(--bd)}
+html body .mp-stat b{display:block;font:700 18px var(--head);font-variant-numeric:tabular-nums}
+html body .mp-lang{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px;background:var(--elev,var(--bd))}
+html body .mp-lang i{display:block;min-width:4px}
+html body .mp-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px}
+html body .mp-leg span{display:inline-flex;align-items:center;gap:6px}
+html body .mp-leg i{width:9px;height:9px;border-radius:50%}
+html body .mp-traffic{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html body .mp-tr{display:grid;gap:6px;padding:12px;border:1px solid var(--bd);border-radius:var(--r);background:var(--card);min-width:0}
+html body .mp-tr small{font-size:11.5px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em}
+html body .mp-tr b{display:block;font:700 24px var(--head);font-variant-numeric:tabular-nums}
+html body .mp-tr .dim{font-size:12px}
+html body .mp-tr.off{align-content:center;min-height:90px}
+html body .mp-spark{width:100%;height:40px}
+html body .mp-spark .l{fill:none;stroke:var(--p);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+html body .mp-spark .a{fill:color-mix(in srgb,var(--p) 14%,transparent)}
+html body .mp-ref{margin-top:10px}
+html body .mp-ref small{font-size:11.5px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em}
+html body .mp-ref div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--bd);font-size:13.5px}
+html body .mp-ref div:last-child{border:0}
+html body .mp-bars{display:flex;align-items:flex-end;gap:3px;height:76px;margin-bottom:10px}
+html body .mp-bars i{flex:1;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,var(--p),color-mix(in srgb,var(--p) 40%,transparent))}
+html body .mp-check{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:13.5px;color:var(--tx2)}
+html body .mp-check li{display:flex;gap:8px;align-items:center}
+html body .mp-check li.ok{color:var(--tx)}
+html body .mp-check li span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--elev,var(--bd));font-size:11px}
+html body .mp-check li.ok span{background:rgba(18,163,116,.15);color:#0c8f62}
+html body #tb h3{margin:20px 0 8px}
+@media(max-width:520px){html body .mp-check{grid-template-columns:1fr}html body .mp-stat b{font-size:16px}}
+
+/* Rows stay on one line: icon | text | action */
+html body .mp-list .item{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:12px}
+html body .mp-list .item>*{flex:0 0 auto;width:auto;margin:0}
+html body .mp-list .item>.g{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+html body .mp-list .item>.g b{display:block}
+html body .mp-list .item>.dim{font-size:12.5px;white-space:nowrap}
+html body .mp-list .item>.mp-k{width:36px;height:36px}
+html body .mp-list .item>.mp-av{width:34px;height:34px}
+html body .mp-list .item>.mp-ic{min-width:40px}

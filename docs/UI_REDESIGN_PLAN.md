@@ -23,4 +23,5 @@
 - Deploy verified: Actions 'Vercel Deploy' succeeded for 449d3c9 and c5d1c55.
 - Next: step 5 cleanup (merge ~40 stacked sheets into one system); dialogs as true bottom sheets (a head sheet still wins).
 - 2026-12-18 Automate redesigned (automate2.js + automate2.css): slim target row, dark code editor with line numbers, syntax badge in header, example scripts, big sticky Run bar, terminal-style output with result summary, scroll-to-run, grouped Help reference, 2-column desktop.
+- 2026-12-18 New API features: Inbox (/notifications), Stars (/user/starred), Gists (/gists, create/view/delete, load into Automate), dashboard shortcuts + account card (/rate_limit, /user/orgs), repo tabs Insights (traffic, commit activity, languages, contributors, community health) and People (collaborators, invitations). Files: features/more.js, features/insights.js, css/more.css. Fine-grained tokens cannot use notifications; screens show a classic-token link.
 

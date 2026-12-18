@@ -63,6 +63,7 @@ badPath	fn	app/js/features/power.js:99
 bar	class	app/css/aurora.css:19
 bar	class	app/css/components/loaders.css:1
 bar	fn	app/js/features/power.js:33
+bars	fn	app/js/features/insights.js:6
 blank	fn	app/js/features/profiles.js:8
 brSel	fn	app/js/features/repos/list.js:15
 bsha	fn	app/js/features/push/safety-guard.js:12
@@ -156,12 +157,15 @@ fl	fn	app/js/features/push/queue.js:11
 FLOW	const	app/js/features/power.js:9
 FLOW	const	app/js/features/release-drop.js:4
 flush	fn	app/js/features/clone.js:37
+fmt	fn	app/js/features/insights.js:3
 fold	fn	app/js/ui/finish.js:4
 foot	class	app/css/layout/app-shell.css:11
 form	fn	app/js/ui/dialog.js:1
 FRIENDLY	const	app/js/features/repo-ui.js:7
 fullTree	fn	app/js/features/zip.js:13
 gh	fn	app/js/core/api.js:1
+gists	fn	app/js/features/more.js:34
+gl	fn	app/js/features/more.js:5
 glow	fn	app/js/ui/motion.js:4
 go	fn	app/js/core/router.js:1
 gp-rip	class	app/css/aurora.css:28
@@ -199,6 +203,7 @@ hue	fn	app/js/features/hub-deluxe.js:5
 hue	fn	app/js/features/repo-bar.js:6
 hue	fn	app/js/features/repo-ui.js:6
 ic	class	app/css/layout/app-shell.css:15
+inbox	fn	app/js/features/more.js:12
 inline	fn	app/js/features/preview.js:5
 isBlock	fn	app/js/features/preview.js:14
 isSecret	fn	app/js/features/push/safety-guard.js:6
@@ -211,6 +216,8 @@ jump	fn	app/js/features/editor-check.js:17
 jump	fn	app/js/features/repo-bar.js:8
 keep	fn	app/js/features/token-maker.js:11
 KEY	const	app/js/features/vars.js:3
+KIND	const	app/js/features/more.js:8
+lc	fn	app/js/features/insights.js:8
 legacy	fn	app/js/ui/modal.js:25
 lg	class	app/css/aurora.css:7
 lg	class	app/css/chronometer.css:17
@@ -254,6 +261,7 @@ moveSyn	fn	app/js/features/automate2.js:29
 nav	class	app/css/aurora.css:22
 nav	class	app/css/layout/app-shell.css:5
 nav	fn	app/js/features/repos/files.js:1
+needs	fn	app/js/features/more.js:4
 newBranch	fn	app/js/features/repos/branches-commits.js:1
 newFile	fn	app/js/features/repos/files.js:11
 newIssue	fn	app/js/features/repos/issues.js:1
@@ -303,6 +311,7 @@ pasteBox	fn	app/js/ui/modal.js:26
 pasteMode	fn	app/js/features/push/queue.js:13
 patch	fn	app/js/features/uploads.js:47
 pbar	class	app/css/pages/push.css:4
+PERM	const	app/js/features/insights.js:26
 pf-repo	class	app/css/polish.css:22
 pick	fn	app/js/features/push/queue.js:6
 pid	fn	app/js/features/profiles.js:5
@@ -332,6 +341,7 @@ q	fn	app/js/ui/modal.js:8
 qsz	fn	app/js/features/push/queue.js:8
 queue	fn	app/js/ui/modal.js:18
 read	fn	app/js/features/release-drop.js:30
+REASON	const	app/js/features/more.js:7
 relay	fn	app/js/features/power.js:37
 render	fn	app/js/features/preview.js:33
 repoBlock	fn	app/js/features/uploads.js:11
@@ -342,6 +352,7 @@ rh	class	app/css/pages/repo-ui.css:2
 rh-body	class	app/css/pages/repo-ui.css:4
 rh-mono	class	app/css/pages/repo-ui.css:3
 rl	fn	app/js/features/repos/list.js:3
+role	fn	app/js/features/insights.js:27
 row	class	app/css/components/cards-lists.css:6
 row	class	app/css/responsive.css:11
 row	fn	app/js/features/hub.js:13
@@ -363,6 +374,7 @@ scroll	class	app/css/pages/push.css:1
 SECRET	const	app/js/features/push/safety-guard.js:5
 secretNames	fn	app/js/features/vars.js:16
 secrets	fn	app/js/features/codespaces.js:26
+seg	fn	app/js/features/more.js:6
 send	fn	app/js/features/uploads.js:27
 set	fn	app/js/features/token-maker.js:8
 setTheme	fn	app/js/ui/theme.js:1
@@ -382,6 +394,7 @@ slotNow	fn	app/js/features/vars.js:48
 SLOTS	const	app/js/features/vars.js:4
 slotToken	fn	app/js/features/vars.js:11
 sp	class	app/css/base/typography.css:4
+spark	fn	app/js/features/insights.js:4
 sr-hit	class	app/css/pages/power.css:9
 st	fn	app/js/features/codespaces.js:49
 st-big	class	app/css/pages/starter.css:17
@@ -394,6 +407,8 @@ st-saved	class	app/css/pages/starter.css:7
 st-steps	class	app/css/pages/starter.css:9
 stamp	fn	app/js/features/push/safety-guard.js:7
 star	fn	app/js/features/repos/list.js:13
+stars	fn	app/js/features/more.js:24
+stat	fn	app/js/features/insights.js:9
 sum	fn	app/js/features/automate2.js:26
 SV	fn	app/js/features/overview-pro.js:4
 SV	fn	app/js/features/repo-bar.js:3
@@ -427,10 +442,12 @@ toast	fn	app/js/ui/toast.js:1
 toggle	fn	app/js/features/release-drop.js:45
 toggleGuard	fn	app/js/features/push/safety-guard.js:10
 toggleTheme	fn	app/js/ui/theme.js:2
+TOKEN_URL	const	app/js/features/more.js:3
 tokenNow	fn	app/js/features/vars.js:49
 tone	fn	app/js/features/codespaces.js:7
 tool	fn	app/js/features/workbench.js:19
 tpl	fn	app/js/features/vars.js:9
+trafficCard	fn	app/js/features/insights.js:10
 tree	fn	app/js/features/release-drop.js:60
 ub	fn	app/js/features/zip.js:4
 um	class	app/css/modal.css:7
