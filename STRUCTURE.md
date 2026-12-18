@@ -118,3 +118,7 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `apk/www/index.html` — GitHub Mobile Pro
 - `app/css/pages/starter.css` — conn[data-st]{max-width:500px;padding:18px 14px 48px;animation:none}
 - `app/js/features/starter.js` — Starter screen: guided first-time setup
+
+### Added 2026-12-18 (replace every "describe me")
+- `app/css/automate2.css` — Automate v2 - focused script studio. Linked last in body; keep the `html body #wb` prefix.
+- `app/js/features/automate2.js` — Automate v2: examples, line numbers, status in header, result summary

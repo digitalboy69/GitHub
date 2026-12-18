@@ -104,19 +104,20 @@ You are working on **GitHub**. File types here: .md x8, .py x2, .yml x1, none x1
 - 2026-12-18: header bug fixed (app-shell.css); `app/css/ui2.css` added as last layer (flat dock, spacing, Automate empty state).
 - 2026-12-18: Operate-mode UI pass: dashboard order, stats strip, repos filter row (`rp-top`, `rp-filters`), ui2.css polish.
 - 2026-12-18: v3 visual pass (ui2.css v3): heading font, clean surfaces, compact repo bar, empty-state copy.
+- 2026-12-18: Automate v2 (`features/automate2.js`, `css/automate2.css`): wraps `auto()` after workbench/editor-check; moves `#wb-syn` into the header, adds line gutter, examples, summary.
 
 ## 8. Auto-generated map (do not edit)
 <!-- AUTO:START (rewritten by `python3 brain/brain.py index`; keep this block small) -->
-_2026-12-18: 127 files, 5,606 lines, 517 symbols. Biggest areas:_
+_2026-12-18: 129 files, 5,770 lines, 524 symbols. Biggest areas:_
 
 | Area | Files | Lines |
 |---|---:|---:|
-| `app` | 95 | 2,581 |
+| `app` | 97 | 2,737 |
 | `brain` | 7 | 1,501 |
-| `(root)` | 10 | 1,106 |
+| `(root)` | 10 | 1,113 |
 | `.github` | 3 | 238 |
 | `.claude` | 3 | 91 |
-| `docs` | 4 | 75 |
+| `docs` | 4 | 76 |
 | `.githooks` | 1 | 8 |
 | `apk` | 4 | 6 |
 <!-- AUTO:END -->

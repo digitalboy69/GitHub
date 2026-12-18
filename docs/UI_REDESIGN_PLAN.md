@@ -22,4 +22,5 @@
 - 2026-12-18 v3 visual pass: Plus Jakarta Sans headings, solid card surfaces (no gradient washes), calmer sidebar pill, compact repo bar on phones (switcher only), clearer empty states (issues, PRs, releases), dialog sheet CSS. All screens reviewed: dash, repos, repo tabs, hub, vars, codespaces, automate.
 - Deploy verified: Actions 'Vercel Deploy' succeeded for 449d3c9 and c5d1c55.
 - Next: step 5 cleanup (merge ~40 stacked sheets into one system); dialogs as true bottom sheets (a head sheet still wins).
+- 2026-12-18 Automate redesigned (automate2.js + automate2.css): slim target row, dark code editor with line numbers, syntax badge in header, example scripts, big sticky Run bar, terminal-style output with result summary, scroll-to-run, grouped Help reference, 2-column desktop.
 

@@ -1,0 +1,105 @@
+/* Automate v2 - focused script studio. Linked last in body; keep the `html body #wb` prefix. */
+html body #wb{--ac-bg:#0E0D1B;--ac-fg:#E8E6FF;--ac-mut:#7D7AA6;--ac-line:#25233E;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;display:flex;flex-direction:column;gap:12px}
+
+/* Target repo: one slim row */
+html body #wb .wb-target{display:flex;align-items:center;gap:10px;min-height:0;padding:8px 12px;border-radius:16px}
+html body #wb .wb-target .wb-ic{width:32px;height:32px;flex:none;font-size:15px;border-radius:10px}
+html body #wb .wb-target small{display:block;font-size:11px;font-weight:600;color:var(--tx2)}
+html body #wb .wb-target select{min-height:34px;padding-left:0;border:0;background-color:transparent;box-shadow:none;font-weight:650}
+
+/* Editor card */
+html body #wb .wb-editor{padding:0;border-radius:20px}
+html body #wb .wb-head{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--bd)}
+html body #wb .wb-file{display:inline-flex;align-items:center;gap:7px;font:600 13px var(--mono);color:var(--tx)}
+html body #wb .wb-head #al-meta{margin-left:auto;font-size:11.5px;color:var(--tx2);white-space:nowrap}
+html body #wb .wb-syn{display:inline-flex;align-items:center;max-width:46%;padding:3px 9px;border:0;border-radius:99px;font:600 11.5px/1.3 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:none}
+html body #wb .wb-syn.ok{color:#0c8f62;background:rgba(18,163,116,.13)}
+html body #wb .wb-syn.err{color:#d6343a;background:rgba(229,72,77,.13)}
+html body #wb .wb-syn.empty{display:none}
+html body #wb .wb-tools{display:flex;gap:2px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--bd);scrollbar-width:none}
+html body #wb .wb-tools>*{flex:1 0 auto;min-width:54px;min-height:46px;gap:3px;border:0;border-radius:12px;background:none;box-shadow:none;font-size:11px;color:var(--tx2)}
+html body #wb .wb-tools>*:first-child{color:var(--p)}
+html body #wb .wb-tools>*:disabled{opacity:.35}
+
+/* Code surface: dark in both themes, line numbers */
+html body #wb .wb-code{position:relative;display:flex;margin:10px;border-radius:14px;overflow:hidden;background:var(--ac-bg);min-height:280px}
+html body #wb .wb-gut{flex:none;width:40px;padding:12px 8px 12px 0;text-align:right;font:12px/21px var(--mono);color:var(--ac-mut);white-space:pre;overflow:hidden;user-select:none;background:rgba(255,255,255,.03);border-right:1px solid var(--ac-line)}
+html body #wb #sc{flex:1;min-width:0;min-height:280px;padding:12px;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;color:var(--ac-fg);font:13px/21px var(--mono);white-space:pre;overflow:auto;resize:none;caret-color:#A99BFF}
+html body #wb #sc::placeholder{color:transparent}
+html body #wb .wb-empty{position:absolute;inset:0;gap:4px;padding:14px;color:var(--ac-fg)}
+html body #wb .wb-empty b{font:700 16px var(--head);color:#fff}
+html body #wb .wb-empty>span{max-width:250px;color:var(--ac-mut)}
+html body #wb .wb-float{width:42px;height:42px;margin-bottom:2px;animation:none;color:#B8AEFF;background:rgba(255,255,255,.07)}
+html body #wb .wb-cta{display:flex;justify-content:center;gap:8px;margin-top:8px}
+html body #wb .wb-cta button:not(.pri){color:var(--ac-fg);background:rgba(255,255,255,.08);border:1px solid var(--ac-line)}
+html body #wb .wb-ex{margin-top:14px;width:100%}
+html body #wb .wb-ex small{display:block;margin-bottom:7px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ac-mut)}
+html body #wb .wb-ex div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+html body #wb .wb-ex button{min-height:34px;padding:0 12px;border:1px solid var(--ac-line);border-radius:99px;background:rgba(255,255,255,.05);color:var(--ac-fg);font-size:12.5px;box-shadow:none}
+html body #wb .wb-warn{display:flex;align-items:center;gap:8px;padding:9px 14px;border:0;border-top:1px solid var(--bd);border-radius:0;background:none;font-size:12px;color:var(--tx2)}
+html body #wb .wb-warn svg{width:15px;height:15px;flex:none;stroke:#d99200}
+
+/* Run bar */
+html body #wb .wb-run{padding:8px;border-radius:20px}
+html body #wb .wb-run .al-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0}
+html body #wb .wb-run #al-stat{order:-1;flex:1 0 100%;padding:2px 6px 4px;background:none;border:0;box-shadow:none;font-size:12.5px;font-weight:600;color:var(--tx2)}
+html body #wb .wb-run #al-run{flex:1;min-height:52px;border-radius:15px;font-size:16px;font-weight:700}
+html body #wb .wb-run #al-stop{flex:none;min-width:88px;min-height:52px;border-radius:15px}
+
+/* Tabs */
+html body #wb .wb-tabs{padding:4px;border-radius:15px;scroll-margin-top:76px}
+
+/* Output: terminal */
+html body #wb .wb-log{padding:0;overflow:hidden}
+html body #wb .wb-sum{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:12px 14px;border-bottom:1px solid var(--bd);font-size:12.5px;color:var(--tx2)}
+html body #wb .wb-sum b{font-size:14px;color:var(--tx)}
+html body #wb .wb-sum.ok b{color:#0c8f62}html body #wb .wb-sum.warn b{color:#b97d00}html body #wb .wb-sum.bad b{color:#d6343a}
+html body #wb #al-filters{display:flex;gap:6px;padding:10px 12px 4px;overflow-x:auto;scrollbar-width:none}
+html body #wb #al-filters button{flex:none;min-height:32px;padding:0 12px;border-radius:99px;font-size:12.5px}
+html body #wb #al-logs{max-height:56vh;min-height:120px;margin:6px 12px 8px;padding:6px;overflow:auto;border-radius:12px;background:var(--ac-bg);color:var(--ac-fg);font:12.5px/1.5 var(--mono)}
+html body #wb #al-logs:not(:has(.al-row)){padding:18px 14px;color:var(--ac-mut)}
+html body #wb .al-row{display:grid;grid-template-columns:34px 16px minmax(0,1fr);gap:6px;padding:5px 8px;border:0;border-radius:8px;background:none;box-shadow:none;animation:none}
+html body #wb .al-row time{color:var(--ac-mut)}
+html body #wb .al-row b{text-align:center}
+html body #wb .al-row.al-ok b{color:#34D399}
+html body #wb .al-row.al-api{color:#9DB0FF}
+html body #wb .al-row.al-warn{background:rgba(245,166,35,.13)}html body #wb .al-row.al-warn b{color:#F5B335}
+html body #wb .al-row.al-err{background:rgba(229,72,77,.16)}html body #wb .al-row.al-err b{color:#FF7075}
+html body #wb .wb-log>.al-bar:last-child{display:flex;gap:6px;padding:4px 12px 12px}
+html body #wb .wb-log>.al-bar:last-child button{flex:1;min-height:38px;font-size:12.5px}
+
+/* Desktop: editor left, run + output right */
+@media(min-width:1000px){
+  html body #wb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:14px 16px;align-items:start}
+  html body #wb .wb-target{grid-column:1/-1}
+  html body #wb .wb-editor{grid-column:1;grid-row:2/5}
+  html body #wb .wb-run{grid-column:2;grid-row:2;position:static}
+  html body #wb .wb-tabs{grid-column:2;grid-row:3}
+  html body #wb .wb-panels{grid-column:2;grid-row:4}
+  html body #wb #sc,html body #wb .wb-code{min-height:340px}
+}
+
+/* iteration 2: readable log, single-row filters */
+html body #wb #al-filters{flex-wrap:nowrap}
+html body #wb #al-filters button{width:auto;flex:none;min-width:0}
+html body #wb .al-row,html body #wb .al-row span,html body #wb .al-row summary{color:var(--ac-fg)}
+html body #wb .al-row.al-api,html body #wb .al-row.al-api span{color:#9DB0FF}
+html body #wb .al-row time{color:var(--ac-mut)}
+html body #wb .al-row.al-ok span{color:#B7F5DD}
+html body #wb .al-row.al-warn span{color:#FFE2A6}
+html body #wb .al-row.al-err span{color:#FFC4C6}
+
+/* iteration 3: Help reference */
+html body #wb .wb-ref{padding:14px 16px 6px}
+html body #wb .wb-ref>p{margin:0 0 6px;font-size:13px;line-height:1.5;color:var(--tx2)}
+html body #wb .wb-ref h4{margin:16px 0 6px;font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--p)}
+html body #wb .wb-ref dl{margin:0;border-top:1px solid var(--bd)}
+html body #wb .wb-ref dt{padding:10px 0 2px}
+html body #wb .wb-ref dd{margin:0;padding:0 0 10px;border-bottom:1px solid var(--bd);font-size:13px;color:var(--tx2)}
+html body #wb .wb-ref code{font:12.5px var(--mono);word-break:break-word}
+html body #wb .wb-run{scroll-margin-top:72px}
+
+/* iteration 4: active tab is clearly readable */
+html body #wb .wb-tabs .wb-ind{background:var(--card);box-shadow:0 0 0 1px var(--bd),0 2px 8px -2px rgba(20,16,60,.25)}
+html body #wb .wb-tabs button{font-weight:600;color:var(--tx2)}
+html body #wb .wb-tabs button.on{color:var(--p);font-weight:700}
