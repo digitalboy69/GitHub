@@ -1,0 +1,45 @@
+/* GitPilot UI 2 - final layer. Linked last in <body>, so it wins over every sheet
+   injected into <head>. Fixes: dock overlap, header on desktop, Automate empty state,
+   focus, motion, touch comfort. Keep rules small and keep the `html body` prefix. */
+
+/* --- Page spacing: content never hides behind the dock --- */
+html body #main{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+
+/* --- Dock: flat tab bar, selected tab gets a soft pill (no floating orb) --- */
+html body #dk-dock .dk-orb{display:none}
+html body #dk-dock.on{min-height:66px;padding:6px;gap:2px;border-radius:24px}
+html body #dk-dock button{min-height:54px;border-radius:18px;font-size:11px;font-weight:600;transition:background .2s,color .2s}
+html body #dk-dock button svg{opacity:1}
+html body #dk-dock button.sel{color:var(--p);background:color-mix(in srgb,var(--p) 15%,transparent)}
+html body #dk-dock button.sel svg{opacity:1;animation:none}
+
+/* --- Header: calm, compact, always visible --- */
+html body header{min-height:62px}
+html body .at-brand b{font:650 19px/1.2 var(--sans)}
+html body .at-brand small{font-weight:600}
+
+/* --- Forms: one comfortable size for every control --- */
+html body #main select,html body #main input:not([type=checkbox]):not([type=radio]){min-height:44px;font-size:14.5px}
+html body #main textarea{font-size:14px;line-height:1.5}
+
+/* --- Automate: empty state sits inside the editor, never over the check bar --- */
+html body #sc{min-height:260px}
+html body .wb-empty{inset:104px 0 88px;gap:4px;padding:8px 16px}
+html body .wb-float{width:46px;height:46px;animation:none}
+html body .wb-empty>span{max-width:260px}
+html body .wb-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+
+/* --- Desktop: sidebar is always open, so no menu button; use the width --- */
+@media(min-width:861px){
+  html body header #menu{display:none}
+  html body #main{max-width:1040px;padding-inline:32px;padding-bottom:72px}
+}
+
+/* --- Keyboard focus is always visible --- */
+html body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--p);outline-offset:2px}
+
+/* --- Motion: quick, and off for people who ask --- */
+html body #main>*{animation-duration:.28s}
+@media(prefers-reduced-motion:reduce){
+  html body *,html body *::before,html body *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}

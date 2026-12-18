@@ -107,3 +107,14 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `app/css/fluid.css` — violet, blue and aqua theme without blur effects
 - `app/js/features/preview.js` — Preview button: formatted Markdown, HTML, SVG and JSON
 - `app/css/pages/preview.css` — preview styles
+- `app/css/ui2.css` — final UI layer (linked last in body): flat dock, header, Automate empty state, focus, motion, desktop width
+- `docs/UI_REDESIGN_PLAN.md` — checklist for the full UI redesign (resume from first unchecked item)
+
+### Added 2026-12-18 (replace every "describe me")
+- `.github/workflows/build-apk.yml` — build apk (describe me)
+- `apk/config.json` — config (describe me)
+- `apk/debug.keystore` — debug (describe me)
+- `apk/www/error.html` — Offline
+- `apk/www/index.html` — GitHub Mobile Pro
+- `app/css/pages/starter.css` — conn[data-st]{max-width:500px;padding:18px 14px 48px;animation:none}
+- `app/js/features/starter.js` — Starter screen: guided first-time setup

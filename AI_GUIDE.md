@@ -101,16 +101,20 @@ You are working on **GitHub**. File types here: .md x8, .py x2, .yml x1, none x1
 - 2026-11-27: Vercel deploy via GitHub Actions added; `Index.html` renamed to `index.html`.
 - 2026-11-27: AI brain kit v2 installed; guide, router and STRUCTURE.md filled from the real code.
 
+- 2026-12-18: header bug fixed (app-shell.css); `app/css/ui2.css` added as last layer (flat dock, spacing, Automate empty state).
+
 ## 8. Auto-generated map (do not edit)
 <!-- AUTO:START (rewritten by `python3 brain/brain.py index`; keep this block small) -->
-_2026-11-27: 25 files, 2,341 lines, 13 symbols. Biggest areas:_
+_2026-12-18: 127 files, 5,009 lines, 517 symbols. Biggest areas:_
 
 | Area | Files | Lines |
 |---|---:|---:|
+| `app` | 95 | 2,508 |
 | `brain` | 7 | 1,501 |
-| `(root)` | 10 | 623 |
+| `(root)` | 10 | 588 |
+| `.github` | 3 | 238 |
 | `.claude` | 3 | 91 |
-| `.github` | 1 | 68 |
-| `docs` | 3 | 50 |
+| `docs` | 4 | 69 |
 | `.githooks` | 1 | 8 |
+| `apk` | 4 | 6 |
 <!-- AUTO:END -->
