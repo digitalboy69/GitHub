@@ -10,13 +10,15 @@ dash=async function(){try{
  const r=await load(),own=r.filter(x=>x.owner.login==S.user.login),L={};r.forEach(x=>x.language&&(L[x.language]=(L[x.language]||0)+1));
  const langs=Object.entries(L).sort((a,b)=>b[1]-a[1]).slice(0,6),tot=langs.reduce((a,b)=>a+b[1],0)||1,h=new Date().getHours(),hello=h<12?'Good morning':h<18?'Good afternoon':'Good evening',name=S.user.name||S.user.login;
  const acts=[['New repo','plus','newRepo()',1],['Clone URL','clone','typeof cloneUrl==\'function\'?cloneUrl():toast(\'Clone is not installed\',1)'],['Browse','browse',"go('repos')"]];
- const stats=[['Repositories',r.length,'repo'],['Owned by you',own.length,'user'],['Stars',r.reduce((a,x)=>a+x.stargazers_count,0),'star'],['Open issues & PRs',r.reduce((a,x)=>a+x.open_issues_count,0),'issue']];
- main(`<div id="ov"><section class="ov-top"><img class="ov-av" src="${esc(S.user.avatar_url||'')}" alt=""><div class="ov-hi"><small>${hello}</small><h2>${esc(name)}</h2></div><button class="ov-sync" onclick="go('dash')" aria-label="Refresh">${SV(P.refresh)}<span>${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span></button></section>
+ const stats=[['Repositories',r.length,'repo'],['Owned by you',own.length,'user'],['Stars',r.reduce((a,x)=>a+x.stargazers_count,0),'star'],['Open issues + PRs',r.reduce((a,x)=>a+x.open_issues_count,0),'issue']];
+ main(`<div id="ov"><section class="ov-top"><img class="ov-av" src="${esc(S.user.avatar_url||'')}" alt=""><div class="ov-hi"><h2>${hello}, ${esc(name.split(" ")[0])}</h2></div><button class="ov-sync" onclick="go('dash')" aria-label="Refresh repositories">${SV(P.refresh)}<span>Updated ${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span></button></section>
  <section class="ov-actions">${acts.map(([l,i,f,pri])=>`<button class="${pri?'pri':''}" onclick="${f}">${SV(P[i])}<span>${l}</span></button>`).join('')}</section>
+ <h3>Recently pushed<a class="ov-all" onclick="go('repos')">See all ${r.length} ›</a></h3><div class="ov-list">${r.slice(0,5).map(row).join('')||'<div class="ov-empty">No repositories yet. Tap New repo to create your first one.</div>'}</div>
+ <h3>At a glance</h3>
  <section class="ov-stats">${stats.map(([l,v,i])=>`<div class="ov-stat">${SV(P[i])}<div><span class="m">${v}</span><small>${l}</small></div></div>`).join('')}</section>
- <p class="ov-note">Based on the first 100 repos GitHub returned. Pull requests count as issues.</p>
+ ${r.length>=100?'<p class="ov-note">Counts cover your 100 most recently pushed repositories. GitHub counts pull requests as issues.</p>':''}
  <h3>Languages</h3><div class="ov-card"><div class="ov-bar">${langs.map(([k,v])=>`<i title="${esc(k)}" style="width:${v/tot*100}%;background:${color(k)}"></i>`).join('')}</div><div class="ov-legend">${langs.map(([k,v])=>`<span><i style="background:${color(k)}"></i>${esc(k)}<b>${v}</b></span>`).join('')||'<span>No language data yet</span>'}</div></div>
- <h3>Recently pushed<a class="ov-all" onclick="go('repos')">See all ${r.length} ›</a></h3><div class="ov-list">${r.slice(0,5).map(row).join('')}</div></div>`)}catch(e){err(e)}};
+ </div>`)}catch(e){err(e)}};
 /* dock: lifted orb that slides to the active tab */
 const dock=$('#dk-dock');if(!dock)return;
 const orb=document.createElement('b');orb.className='dk-orb';dock.append(orb);let last='';

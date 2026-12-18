@@ -102,19 +102,20 @@ You are working on **GitHub**. File types here: .md x8, .py x2, .yml x1, none x1
 - 2026-11-27: AI brain kit v2 installed; guide, router and STRUCTURE.md filled from the real code.
 
 - 2026-12-18: header bug fixed (app-shell.css); `app/css/ui2.css` added as last layer (flat dock, spacing, Automate empty state).
+- 2026-12-18: Operate-mode UI pass: dashboard order, stats strip, repos filter row (`rp-top`, `rp-filters`), ui2.css polish.
 
 ## 8. Auto-generated map (do not edit)
 <!-- AUTO:START (rewritten by `python3 brain/brain.py index`; keep this block small) -->
-_2026-12-18: 127 files, 5,009 lines, 517 symbols. Biggest areas:_
+_2026-12-18: 127 files, 5,564 lines, 517 symbols. Biggest areas:_
 
 | Area | Files | Lines |
 |---|---:|---:|
-| `app` | 95 | 2,508 |
+| `app` | 95 | 2,543 |
 | `brain` | 7 | 1,501 |
-| `(root)` | 10 | 588 |
+| `(root)` | 10 | 1,105 |
 | `.github` | 3 | 238 |
 | `.claude` | 3 | 91 |
-| `docs` | 4 | 69 |
+| `docs` | 4 | 72 |
 | `.githooks` | 1 | 8 |
 | `apk` | 4 | 6 |
 <!-- AUTO:END -->

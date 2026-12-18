@@ -302,7 +302,7 @@ pbar	class	app/css/pages/push.css:4
 pf-repo	class	app/css/polish.css:22
 pick	fn	app/js/features/push/queue.js:6
 pid	fn	app/js/features/profiles.js:5
-place	fn	app/js/features/overview-pro.js:23
+place	fn	app/js/features/overview-pro.js:25
 pload	fn	app/js/features/profiles.js:3
 pr	fn	app/js/features/repos/pulls.js:2
 pre-paint	id	index.html:14
